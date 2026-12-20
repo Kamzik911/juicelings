@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juicelings: Fruit Battles – ovocné souboje pro Android</title>
+<meta name="description" content="Sbírej ovocné jelly a veď je do tahových soubojů tři na tři. Bez reklam. Pro Android, 16+.">
+<meta name="theme-color" content="#1d1040">
+<link rel="icon" type="image/png" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<style>
+:root{
+  --bg:#0a0d12; --surface:#1a1430; --card:#2a2250; --line:#6d639b; --text:#eceff3; --muted:#bdb8d6;
+  --green:#6fd35a; --yellow:#ffc934; --orange:#ff8440; --pink:#ee4592; --violet:#a97bf5; --blue:#4a6bd0; --purple:#8c4bb8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+body{margin:0; background:var(--bg); color:var(--text); font:17px/1.6 ui-rounded,"SF Pro Rounded","Segoe UI Variable Text","Segoe UI",Roboto,system-ui,sans-serif; overflow-x:hidden; overflow-wrap:break-word}
+img{max-width:100%; height:auto; display:block}
+a{color:#c9aaff}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--yellow); outline-offset:3px; border-radius:8px}
+.wrap{width:100%; max-width:1080px; margin:0 auto; padding:0 18px}
+.skip{position:absolute; left:-999px}
+.skip:focus{left:8px; top:8px; z-index:10; background:#000; padding:8px 12px}
+
+header{position:sticky; top:0; z-index:5; background:rgba(16,10,34,.94); border-bottom:1px solid #35295f}
+header .wrap{display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; padding-top:8px; padding-bottom:8px}
+.brand{display:flex; align-items:center; gap:10px; color:var(--text); text-decoration:none; font-weight:800}
+.brand img{width:40px; height:40px; border-radius:11px}
+nav{display:none; gap:14px; margin-left:auto; font-size:15px}
+nav a{color:var(--muted); text-decoration:none}
+nav a:hover{color:var(--text)}
+.langs{display:flex; gap:6px}
+.askbtn{margin-left:auto; min-height:38px; padding:0 16px; border:2px solid #ffe08a; border-radius:999px; background:linear-gradient(#ffd75e,#f2a91c); color:#2a1a00; font-family:inherit; font-weight:800; font-size:14px; line-height:1; cursor:pointer}
+.askbtn:hover{filter:brightness(1.06)}
+.betabtn{display:inline-block; margin:6px 0; padding:14px 26px; border:2px solid #ffe08a; border-radius:999px; background:linear-gradient(#ffd75e,#f2a91c); color:#2a1a00; font-weight:800; font-size:17px; line-height:1.25; text-decoration:none; text-align:center; max-width:100%}
+.betabtn:hover{filter:brightness(1.06)}
+.betanote{margin:6px 0 0; font-size:14px; opacity:.9}
+.langs button{min-width:44px; min-height:38px; border:2px solid var(--line); border-radius:999px; background:var(--card); color:var(--text); font:700 14px/1 inherit; cursor:pointer}
+.langs button[aria-pressed="true"]{background:linear-gradient(#7d9bf0,#3f5fc0); border-color:#b8c8ff}
+@media (min-width:900px){ nav{display:flex} .askbtn{margin-left:0} .langs{margin-left:8px} }
+
+.hero{position:relative; overflow:hidden; text-align:center; background:radial-gradient(120% 90% at 50% 0,#6b3585 0,#2c1856 45%,var(--bg) 100%); padding:0 0 56px}
+.hero .shot{width:100%; max-width:1080px; margin:0 auto; background:#000}
+.hero h1{font-size:clamp(28px,6.5vw,52px); line-height:1.15; margin:22px 0 8px}
+.hero p.lead{font-size:clamp(18px,3.4vw,23px); margin:0 auto 6px; max-width:34em}
+.hero .wrap{position:relative; z-index:2}
+
+/* Official Google Play badge: unmodified image, its own padding plus clear space around it. */
+.badge{display:inline-block; margin:6px; padding:6px; line-height:0}
+.badge img{width:232px; height:auto; min-height:60px; font:700 16px/1.4 sans-serif; color:var(--text)}
+
+.pills{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; list-style:none; padding:0; margin:8px 0 0}
+.pills li{border:2px solid var(--line); background:rgba(42,34,80,.85); border-radius:999px; padding:4px 14px; font-size:14px; font-weight:700}
+
+section{padding:52px 0 8px; scroll-margin-top:60px}
+h2{font-size:clamp(24px,5vw,34px); line-height:1.2; margin:0 0 14px}
+h2::after{content:""; display:block; width:96px; height:8px; margin-top:10px; border-radius:8px; background:linear-gradient(90deg,var(--green),var(--yellow),var(--orange),var(--pink),var(--violet))}
+h3{font-size:20px; line-height:1.3; margin:0 0 6px}
+p{margin:0 0 12px}
+.intro{max-width:46em}
+.grid{display:grid; gap:16px; grid-template-columns:minmax(0,1fr)}
+@media (min-width:720px){ .grid.two{grid-template-columns:repeat(2,minmax(0,1fr))} .grid.three{grid-template-columns:repeat(3,minmax(0,1fr))} }
+
+.card{position:relative; background:linear-gradient(#352a62,#241c46); border:2px solid var(--line); border-radius:22px; padding:20px; box-shadow:inset 0 2px 0 rgba(255,255,255,.18),0 8px 22px rgba(0,0,0,.35); min-width:0}
+.card::before{content:""; position:absolute; top:9px; left:14px; width:26px; height:9px; border-radius:9px; background:rgba(255,255,255,.28); transform:rotate(-12deg)}
+.card h3{margin-top:6px}
+.card p:last-child{margin-bottom:0}
+.card figure{margin:12px 0 0}
+figure{margin:0; min-width:0}
+figure img{width:100%; border-radius:14px; border:2px solid #4c4380; background:#0a0d12}
+figcaption{font-size:14px; color:var(--muted); margin-top:6px}
+.c-green{border-color:var(--green)} .c-yellow{border-color:var(--yellow)} .c-orange{border-color:var(--orange)}
+.c-pink{border-color:var(--pink)} .c-violet{border-color:var(--violet)} .c-blue{border-color:var(--blue)}
+
+.chips{display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; margin:6px 0 14px}
+.chips li{border-radius:999px; padding:3px 13px; font-size:14px; font-weight:700; color:#14102a; background:var(--c,var(--violet)); box-shadow:inset 0 2px 0 rgba(255,255,255,.45)}
+.chips li:nth-child(6n+1){--c:var(--green)} .chips li:nth-child(6n+2){--c:var(--yellow)} .chips li:nth-child(6n+3){--c:var(--orange)}
+.chips li:nth-child(6n+4){--c:#ff83b9} .chips li:nth-child(6n+5){--c:#bd9bfa} .chips li:nth-child(6n){--c:#8aa6ff}
+
+.acc{list-style:none; padding:0; margin:14px 0 0; display:grid; gap:10px; grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+.acc li{background:linear-gradient(#352a62,#241c46); border:2px solid var(--line); border-radius:18px; padding:10px 6px; text-align:center; font-size:14px; line-height:1.3; font-weight:700; min-width:0}
+.acc img{width:100%; max-width:96px; margin:0 auto 4px}
+.howto{margin-top:16px} .news ol{margin:6px 0 10px; padding-left:1.4em} .news ul{margin:6px 0 0; padding-left:1.2em} .news li{margin:0 0 8px}
+.benefits{list-style:none; padding:0; margin:0}
+.benefits .card h3{display:flex; gap:10px; align-items:center}
+.dot{flex:0 0 auto; width:18px; height:22px; border-radius:50% 50% 50% 50% / 62% 62% 40% 40%; background:var(--green)}
+.benefits li:nth-child(2) .dot{background:var(--yellow)} .benefits li:nth-child(3) .dot{background:var(--orange)}
+.benefits li:nth-child(4) .dot{background:var(--pink)} .benefits li:nth-child(5) .dot{background:var(--violet)} .benefits li:nth-child(6) .dot{background:var(--blue)}
+
+.gallery .anim{grid-column:1/-1}
+/* Quiet stand-in where there is no screenshot yet. */
+.noshot{margin-top:12px; aspect-ratio:21/9; border-radius:14px; border:2px dashed var(--line); display:flex; align-items:center; justify-content:center; gap:12px; background:radial-gradient(circle at 50% 120%,#6b3585,#1a1430 70%)}
+.noshot i{width:34px; height:42px; border-radius:50% 50% 50% 50% / 62% 62% 40% 40%; background:var(--yellow); box-shadow:inset -6px -8px 0 rgba(0,0,0,.18),inset 6px 6px 0 rgba(255,255,255,.3)}
+.noshot i:nth-child(1){background:var(--pink); transform:scale(.75)}
+.noshot i:nth-child(3){background:var(--violet); transform:scale(.75)}
+
+details{background:var(--card); border:2px solid var(--line); border-radius:16px; padding:0 16px; margin-bottom:10px}
+summary{cursor:pointer; font-weight:800; padding:13px 0; min-height:44px}
+details p{padding-bottom:4px}
+
+.cta{text-align:center}
+.cta h2::after{margin-left:auto; margin-right:auto}
+
+footer{margin-top:48px; border-top:1px solid #35295f; padding:26px 0 40px; font-size:14px; color:var(--muted); text-align:center}
+
+.bubbles{position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:1}
+.bubbles i{position:absolute; bottom:-60px; border-radius:50%; background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.75) 0 10%,rgba(255,255,255,.12) 28%,rgba(169,123,245,.22) 70%,rgba(255,255,255,.35) 100%); animation:rise 11s linear infinite; opacity:0}
+.bubbles i:nth-child(1){left:6%; width:26px; height:26px; animation-delay:0s}
+.bubbles i:nth-child(2){left:17%; width:12px; height:12px; animation-delay:3s; animation-duration:9s}
+.bubbles i:nth-child(3){left:31%; width:18px; height:18px; animation-delay:6s}
+.bubbles i:nth-child(4){left:48%; width:10px; height:10px; animation-delay:1.5s; animation-duration:8s}
+.bubbles i:nth-child(5){left:63%; width:22px; height:22px; animation-delay:4.5s; animation-duration:13s}
+.bubbles i:nth-child(6){left:77%; width:14px; height:14px; animation-delay:7.5s}
+.bubbles i:nth-child(7){left:89%; width:30px; height:30px; animation-delay:2s; animation-duration:14s}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}50%{transform:translate(14px,-300px)}100%{transform:translate(-8px,-640px);opacity:0}}
+.juice{position:absolute; left:0; bottom:0; width:200%; height:30px; z-index:1; background:radial-gradient(22px 18px at 22px 30px,var(--bg) 98%,transparent) 0 0/44px 30px repeat-x; transform:rotate(180deg); transform-origin:25% 50%; opacity:.9}
+.juice{transform:none; background:radial-gradient(30px 22px at 30px 32px,var(--bg) 97%,transparent) 0 0/60px 30px repeat-x; animation:flow 6s linear infinite}
+@keyframes flow{to{transform:translateX(-60px)}}
+.badge{transition:transform .15s}
+.badge:hover{transform:scale(1.03)}
+
+/* FAQ bot panel (no AI: plain keyword search over faq-data.js, all in the browser) */
+.faq-ask{display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin:16px 0 0}
+.faq-ask p{margin:0}
+.bot{position:fixed; right:12px; bottom:12px; z-index:20; width:min(420px,calc(100vw - 24px)); max-height:min(84vh,680px); display:flex; flex-direction:column; background:linear-gradient(#352a62,#241c46); border:2px solid var(--line); border-radius:22px; box-shadow:0 14px 40px rgba(0,0,0,.65); overflow:hidden}
+.bot[hidden]{display:none}
+.bot-head{display:flex; align-items:center; gap:8px; padding:10px 10px 4px 16px}
+.bot-title{flex:1; margin:0; font-size:20px; line-height:1.2}
+.bot-title::after{display:none}
+.bot-title:focus{outline:none}
+.bot-title:focus-visible{outline:3px solid var(--yellow); outline-offset:3px; border-radius:6px}
+.bot-x{flex:0 0 auto; width:44px; height:44px; border:2px solid var(--line); border-radius:50%; background:var(--card); color:var(--text); font:700 24px/1 sans-serif; cursor:pointer}
+.bot-body{overflow-y:auto; overscroll-behavior:contain; padding:0 16px 16px}
+.bot-note{font-size:14px; line-height:1.45; color:var(--muted); margin:0 0 10px}
+.bot-form label{display:block; font-size:14px; font-weight:700; margin-bottom:4px}
+.bot-row{display:flex; gap:8px}
+.bot-row input{flex:1; min-width:0; min-height:44px; padding:0 12px; border:2px solid var(--line); border-radius:12px; background:#120d26; color:var(--text); font-size:16px; line-height:1.2; font-family:inherit}
+.bot-row input::placeholder{color:#a9a3c7}
+.bot-go{flex:0 0 auto; min-height:44px; padding:0 14px; border:2px solid #b8c8ff; border-radius:12px; background:linear-gradient(#7d9bf0,#3f5fc0); color:#fff; font-family:inherit; font-weight:800; font-size:15px; cursor:pointer}
+.bot-status{min-height:1.4em; margin:8px 0 6px; font-size:14px; color:var(--muted)}
+.bot-back{min-height:44px; margin:0 0 10px; padding:0 14px; border:2px solid var(--line); border-radius:999px; background:var(--card); color:var(--text); font-family:inherit; font-weight:700; font-size:15px; cursor:pointer}
+.bot-back[hidden]{display:none}
+.bot-sub{font-size:17px; margin:0 0 8px}
+.bot-sub:focus{outline:none}
+.bot-sub:focus-visible{outline:3px solid var(--yellow); outline-offset:3px; border-radius:6px}
+.bot-topics{display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; margin:0 0 4px}
+.bot-chip{min-height:44px; padding:0 15px; border:0; border-radius:999px; background:var(--c,var(--violet)); color:#14102a; font-family:inherit; font-weight:800; font-size:15px; box-shadow:inset 0 2px 0 rgba(255,255,255,.45); cursor:pointer}
+.bot-topics li:nth-child(6n+1){--c:var(--green)} .bot-topics li:nth-child(6n+2){--c:var(--yellow)} .bot-topics li:nth-child(6n+3){--c:var(--orange)}
+.bot-topics li:nth-child(6n+4){--c:#ff83b9} .bot-topics li:nth-child(6n+5){--c:#bd9bfa} .bot-topics li:nth-child(6n){--c:#8aa6ff}
+.bot-qs{list-style:none; padding:0; margin:0}
+.bot-item{display:block; width:100%; min-height:44px; margin:0 0 8px; padding:8px 12px; border:2px solid var(--line); border-radius:14px; background:var(--card); color:var(--text); font-family:inherit; font-size:15px; line-height:1.35; text-align:left; cursor:pointer}
+.bot-item:hover,.bot-item[aria-current="true"]{border-color:var(--yellow)}
+.botcard{margin:0 0 10px; padding:12px 14px; border:2px solid var(--line); border-radius:16px; background:rgba(10,13,18,.38)}
+.botcard h3{font-size:17px; margin:0 0 2px}
+.botcard h3:focus{outline:none}
+.botcard h3:focus-visible{outline:3px solid var(--yellow); outline-offset:3px; border-radius:6px}
+.bot-tag{margin:0 0 6px; font-size:13px; color:var(--muted)}
+.bot-text{margin:0; font-size:16px; line-height:1.5; white-space:pre-line}
+@media (max-width:520px){ .bot{left:8px; right:8px; bottom:8px; width:auto; max-height:80vh} }
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important; transition:none!important}
+  .bubbles{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#hra" data-i18n="skip">Přeskočit na obsah</a>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/icon-192.png" alt="" width="40" height="40"><span>Juicelings</span></a>
+    <nav>
+      <a href="#hra" data-i18n="nav_game">O hře</a>
+      <a href="#jak" data-i18n="nav_how">Jak se hraje</a>
+      <a href="#novinky" data-i18n="nav_news">Novinky</a>
+      <a href="#proc" data-i18n="nav_why">Výhody</a>
+      <a href="#faq" data-i18n="nav_faq">Otázky</a>
+    </nav>
+    <button type="button" class="askbtn" data-bot-open aria-controls="bot" aria-expanded="false" data-i18n="ask_btn">Zeptej se</button>
+    <div class="langs" role="group" aria-label="Jazyk / Language / Język">
+      <button type="button" data-lang="cs" aria-pressed="true" lang="cs">CS</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      <button type="button" data-lang="pl" aria-pressed="false" lang="pl">PL</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="shot"><img src="img/hero.webp" width="1600" height="547" data-i18n-alt="alt_hero" alt="Úvodní obrazovka hry: logo Juicelings a dvě trojice ovocných jelly proti sobě"></div>
+  <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <h1>Juicelings: Fruit Battles</h1>
+    <p class="lead" data-i18n="hero_lead">Ovocné souboje: sbírej ovocné jelly a veď je do tahových soubojů tři na tři.</p>
+    <a class="betabtn" href="https://play.google.com/store/apps/details?id=com.juicelings.game" target="_blank" rel="noopener" data-i18n="beta_btn">Vyzkoušej v otevřeném testu na Google Play</a>
+    <p class="betanote" data-i18n="beta_note">Hra je v otevřeném testu (beta) pro Česko, Slovensko a Polsko. Může se ještě měnit.</p>
+    <ul class="pills">
+      <li>Android</li>
+      <li data-i18n="pill_landscape">Hraje se na šířku</li>
+      <li data-i18n="pill_noads">Bez reklam</li>
+      <li data-i18n="pill_iap">Volitelné nákupy</li>
+      <li data-i18n="pill_beta">Otevřený test (beta)</li>
+      <li>16+</li>
+    </ul>
+  </div>
+  <div class="juice" aria-hidden="true"></div>
+</div>
+
+<section id="hra">
+  <div class="wrap">
+    <h2 data-i18n="game_h">Co je Juicelings</h2>
+    <div class="intro">
+      <div>
+        <p data-i18n="game_p1">Juicelings je hra o ovoci na nohách. Každá jelly má vlastní útok, obranu a speciál. Poskládáš z nich tým tří a v tazích se utkáš s týmem soupeře.</p>
+        <p data-i18n="game_p2">Ve hře potkáš 40 druhů ovocných jelly ve 13 botanických kategoriích. Každá kategorie poráží tři jiné, třem jiným podléhá a vůči ostatním je vyrovnaná.</p>
+        <p data-i18n="game_p3">K tomu má každá jelly roli: útočník, obránce, nebo podpora.</p>
+      </div>
+    </div>
+    <ul class="chips" data-i18n-label="cats_label" aria-label="Kategorie ovoce">
+      <li data-i18n="cat1">Jádroviny</li><li data-i18n="cat2">Peckoviny</li><li data-i18n="cat3">Bobule</li><li data-i18n="cat4">Citrusy</li>
+      <li data-i18n="cat5">Souplodí</li><li data-i18n="cat6">Ořechy</li><li data-i18n="cat7">Palmové</li><li data-i18n="cat8">Ostnaté</li>
+      <li data-i18n="cat9">Tykvovité</li><li data-i18n="cat10">Lilkovité</li><li data-i18n="cat11">Dužnaté se semínky</li><li data-i18n="cat12">Hrozny</li><li data-i18n="cat13">Banány</li>
+    </ul>
+  </div>
+</section>
+
+<section id="arena">
+  <div class="wrap">
+    <h2 data-i18n="ar_h">Aréna a hala</h2>
+    <p data-i18n="ar_p">Souboje se odehrávají na trávníku před tribunou plnou fanoušků. Mezi boji se vracíš do haly mezi stromy, kde jsou dveře do jednotlivých částí hry.</p>
+    <div class="grid two gallery">
+      <figure><img src="img/arena-boj.webp" data-shot="arena-boj" width="1400" height="648" loading="lazy" data-i18n-alt="alt_ar1" alt="Aréna: čtyři jelly na kruhových plošinách na trávníku, nahoře tribuna s diváky a velké kolo s číslem kola"><figcaption data-i18n="cap_ar1">Aréna: souboj na trávníku před tribunou.</figcaption></figure>
+      <figure><img src="img/hala.webp" data-shot="hala" width="1400" height="648" loading="lazy" data-i18n-alt="alt_ar2" alt="Hala: tři velké stromy s dveřmi v kmenech, dole Úkoly a počet jelly"><figcaption data-i18n="cap_ar2">Hala: dveře do částí hry v kmenech stromů.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="jak">
+  <div class="wrap">
+    <h2 data-i18n="how_h">Jak se hraje</h2>
+    <div class="grid two">
+      <article class="card c-pink">
+        <h3 data-i18n="fight_h">Souboj tři na tři</h3>
+        <p data-i18n="fight_p1">V každém kole vybereš jelly, její tah a cíl. Útok je zdarma, speciál potřebuje plný ukazatel nabití. O tom, kdo udeří první, rozhoduje, jaké tahy se v kole střetnou.</p>
+        <p data-i18n="fight_p2">Jelly, která hrála v minulém kole, teď odpočívá. Záleží i na tom, kdo stojí vpředu a kdo v zadní řadě. V aréně postupuješ po nekonečném žebříčku levelů.</p>
+        <figure><img src="img/tym.webp" data-shot="tym" width="1200" height="555" loading="lazy" data-i18n-alt="alt_team" alt="Výběr týmu před soubojem: tři místa pro tvé jelly a tým soupeře"></figure>
+      </article>
+
+      <article class="card c-green">
+        <h3 data-i18n="collect_h">Sbírání ovocných jelly</h3>
+        <p data-i18n="collect_p1">Po výhře nad bossem se k tobě může chtít přidat nová jelly – vezmeš si ji, nebo ji necháš být. Další přinášejí semínka na Zahradě, některé úkoly a 7. den Řetízku jelly.</p>
+        <p data-i18n="collect_p2">Tvoje jelly získávají XP a levely. U chycené jelly odemkneš speciál v Kasárnách za jellymass. O prvním víkendu v měsíci může chycená jelly přijít ve vzácné barvě – je to jen jiná barva.</p>
+      </article>
+
+      <article class="card c-yellow">
+        <h3 data-i18n="boss_h">Souboje s bossy</h3>
+        <p data-i18n="boss_p1">Na tabuli bossů si vybereš soupeře. Ještě před soubojem vidíš jeho vlastnosti i pomocníky, které s sebou přivádí – například Tvrdou skořápku, kterou rozbije jen speciál.</p>
+        <p data-i18n="boss_p2">Víc hvězd znamená tužšího bosse a lepší odměnu. Jednou za měsíc přichází i Měsíční raid: obr, kterému postupně ubíráš zásobu HP po celý měsíc.</p>
+      </article>
+
+      <article class="card c-orange">
+        <h3>Gargantua</h3>
+        <p data-i18n="garg_p1">Výzva pro pokročilé. Stojí ve vybrané dny v týdnu, v pěti stupních G1 až G5. Začíná zmrazený za svými pomocníky; až padnou, probudí se, pohltí je a bojuje dál sám.</p>
+        <p data-i18n="garg_p2">Proti němu nastupují jen speciální G jelly, a když se Gargantua probudí, můžeš některou z nich Nafouknout.</p>
+        <figure><img src="img/gargantua.webp" data-shot="gargantua" width="1400" height="788" loading="lazy" data-i18n-alt="alt_garg" alt="Výběr Gargantuy: stupně G1 až G5 vlevo, dvě karty Gargantuy a počet zbývajících pokusů"></figure>
+      </article>
+
+      <article class="card c-blue">
+        <h3 data-i18n="quest_h">Úkoly</h3>
+        <p data-i18n="quest_p1">Každý den o půlnoci přijdou tři nové denní úkoly. Splněný úkol, který zapomeneš vyzvednout, se ti vyplatí další den.</p>
+        <p data-i18n="quest_p2">K tomu týdenní cíle, Řetízek jelly a jednorázové Milníky. Každou odměnu ti hra ukáže tam, kde ji dostaneš.</p>
+      </article>
+
+      <article class="card c-violet">
+        <h3>Jellearch</h3>
+        <p data-i18n="arch_p1">Měsíční stezka karet. Výhry v aréně (nově zdolané levely), nad bossy a další herní úspěchy ti dávají body, které plní karty. Úkol na kartě přidá body navíc.</p>
+        <p data-i18n="arch_p2">Odměny si vyzvedneš: jellymass, lektvary i novou jelly. Každá desátá karta je Milník s lepší odměnou. Placené Premium na daný měsíc přidá bonusové odměny: velké lektvary, místa ve stáji a doplněk měsíce. Žádná z nich není jelly.</p>
+      </article>
+
+      <article class="card c-green">
+        <h3 data-i18n="garden_h">Zahrada a džus</h3>
+        <p data-i18n="garden_p1">Semínko roste, když ho zaléváš džusem nebo když chodíš – samo neroste. Zralé sklidíš a vybereš si jelly.</p>
+        <p data-i18n="garden_p2">Počítání kroků je dobrovolné a hra ho zapne jen s tvým svolením.</p>
+      </article>
+
+      <article class="card c-pink">
+        <h3 data-i18n="care_h">Péče o tým</h3>
+        <p data-i18n="care_p1">Zraněné jelly si nechávají HP, se kterým souboj skončily, a léčí je lektvary. Každou půlnoc dostaneš i zelené lektvary zdarma – léčí postupně, i když je hra zavřená.</p>
+        <p data-i18n="care_p2">Slabší jelly doženou ostatní v Tréninku, druhém režimu Arény: bez zranění a bez lektvarů.</p>
+        <figure><img src="img/sbirka.webp" data-shot="sbirka" width="1200" height="555" loading="lazy" data-i18n-alt="alt_stable" alt="Stáj s kartami mnoha druhů ovocných jelly"></figure>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="doplnky">
+  <div class="wrap">
+    <h2 data-i18n="acc_h">Doplňky a Šatník</h2>
+    <p data-i18n="acc_p1">V Šatníku na kartě jelly ji můžeš obléct: do čepice nebo koruny, dát jí batoh či rolničku. Tvoje jelly stojí uprostřed a každý doplněk má své okénko. Doplněk přetáhni do okénka nebo klepni na jeho ikonu, přetažením zpět ho sundáš.</p>
+    <p data-i18n="acc_p2">Doplňky jsou nakreslené ve stylu jelly, přizpůsobí se tvaru postavy a mění jen vzhled; jen některé se na určité ovoce nehodí. Jelly v bojovém týmu, která nějaký nosí, přinese s prvním soubojem dne skleničku džusu navíc.</p>
+    <p data-i18n="acc_p3">Každý kus nosí vždy jen jedna jelly. Na hlavu, na krk i na záda patří každé jelly nejvýš po jednom.</p>
+    <p data-i18n="acc_p4">Doplňky dávají vánoční úkoly a bossové během události; v obchodě se během události prodávají vzácné kusy; Premium v Jellearchu přidává doplněk měsíce.</p>
+    <p data-i18n="acc_p5">Aura je samostatná věc, ne doplněk na tělo. Chrání jelly v boji, vydrží několik bitev a dá se doplnit za jellymass. Nasadíš ji v Šatníku do okénka Obrana a získáš ji za výhry nad Gargantuou.</p>
+    <ul class="acc">
+      <li><img src="img/doplnek-xmas-cap.webp" width="180" height="180" loading="lazy" alt=""><span data-i18n="acc1">Mikulášská čepice</span></li>
+      <li><img src="img/doplnek-xmas-starcap.webp" width="180" height="180" loading="lazy" alt=""><span data-i18n="acc2">Čepice s hvězdou</span></li>
+      <li><img src="img/doplnek-xmas-antlers.webp" width="180" height="180" loading="lazy" alt=""><span data-i18n="acc3">Paroží</span></li>
+      <li><img src="img/doplnek-xmas-bell.webp" width="180" height="180" loading="lazy" alt=""><span data-i18n="acc4">Rolnička</span></li>
+      <li><img src="img/doplnek-xmas-giftpack.webp" width="180" height="180" loading="lazy" alt=""><span data-i18n="acc5">Dárkový batoh</span></li>
+      <li><img src="img/doplnek-jm-leafcap.webp" width="180" height="180" loading="lazy" alt=""><span data-i18n="acc6">Listová čepice</span></li>
+      <li><img src="img/doplnek-jm-leafcrown.webp" width="180" height="180" loading="lazy" alt=""><span data-i18n="acc7">Listová koruna</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="novinky">
+  <div class="wrap">
+    <h2 data-i18n="news_h">Novinky</h2>
+    <div class="card c-yellow news">
+      <h3 data-i18n="nw_h">Co je nového (verze 1.0.4 až 1.0.6)</h3>
+      <ul>
+        <li data-i18n="nw1">1.0.6: v den Gargantuy můžeš vyhrát až 3 souboje; po výhře se zavře jen poražená Gargantua, ostatní zůstanou otevřené, dokud máš pokusy.</li>
+        <li data-i18n="nw2">1.0.5: nový vzhled haly, arény, menu a obrazovek v souboji. Podržením záložky Měsíční nebo Jellearch vyzvedneš všechno najednou.</li>
+        <li data-i18n="nw3">1.0.4: bezpečnější postup (když hra nemůže načíst postup, nabídne obnovení z cloudu místo tichého nového začátku) a spolehlivější záloha do cloudu.</li>
+      </ul>
+    </div>
+    <div class="card c-yellow news">
+      <h3 data-i18n="news_v">Žebříčky (od verze 1.0.3)</h3>
+      <ul>
+        <li data-i18n="n1">Žebříčky bossů: každá hvězda 1–10 má vlastní žebříček podle počtu výher. Otevřeš ho tlačítkem s pohárem na obrazovce Bossové.</li>
+        <li data-i18n="n2">Žebříčky Gargantuy: stupně G1 až G5, podle počtu výher.</li>
+        <li data-i18n="n3">Žebříčky jellymass: „Tento týden“ (nový týden začíná v neděli ráno) a „Celkově“ (Jellymass Hunters). Tlačítko s pohárem najdeš v hale vedle měšce. Počítá se jellymass získaný hrou; duely, bonus z koupeného násobiče a větev Premium se nepočítají.</li>
+        <li data-i18n="n4">Nové okno žebříčku duelů (Best Fruiters): přehled tvých výsledků, stupně vítězů a seznam.</li>
+        <li data-i18n="n5">V každém okně žebříčku je nápověda „i“, která vysvětluje, jak se počítá.</li>
+        <li data-i18n="n6">Nové ikony: pohár patří žebříčkům, hruška měsíčnímu raidu a mašle doplňkům. Korunka zůstává jen u Bossů.</li>
+        <li data-i18n="n7">Žebříčky vyžadují přihlášení do Google Play Games. Ostatní hráči u tebe vidí jméno a skóre.</li>
+      </ul>
+    </div>
+    <div class="card c-green news howto" id="rankings-howto">
+      <h3 data-i18n="rk_h">Jak se zobrazit v žebříčcích</h3>
+      <p data-i18n="rk_i">Žebříčky ukazují jen hráče, kteří jsou přihlášení do Google Play Games a mají tam veřejný profil.</p>
+      <ol>
+        <li data-i18n="rk1">Ve hře otevři Nastavení → Uložení v cloudu → Připojit. Tím se přihlásíš do Google Play Games.</li>
+        <li data-i18n="rk2">V aplikaci Google Play Games otevři svůj profil → Ochrana soukromí a nastavení a vypni „Nastavit profil jako soukromý“. Názvy nabídek určuje Google a mohou se lišit.</li>
+        <li data-i18n="rk3">Vrať se ve hře do haly: skóre se odešle. Žebříček otevřeš tlačítkem s pohárem.</li>
+      </ol>
+      <p data-i18n="rk_p">Se soukromým profilem se skóre ukládá, ale ty ani ostatní ho v tabulce nevidíte.</p>
+      <p><button type="button" class="askbtn" data-bot-open aria-controls="bot" aria-expanded="false" data-i18n="rk_q">Nic nevidíš? Zeptej se</button></p>
+    </div>
+  </div>
+</section>
+
+<section id="proc">
+  <div class="wrap">
+    <h2 data-i18n="why_h">Proč zkusit právě Juicelings</h2>
+    <ul class="grid three benefits">
+      <li class="card"><h3><span class="dot" aria-hidden="true"></span><span data-i18n="b1_h">Bez reklam</span></h3><p data-i18n="b1_p">Hra žádné reklamy nezobrazuje a nepoužívá reklamní ID.</p></li>
+      <li class="card"><h3><span class="dot" aria-hidden="true"></span><span data-i18n="b2_h">Léčení i zadarmo</span></h3><p data-i18n="b2_p">Každou půlnoc dostaneš zelené lektvary zdarma a další lektvary získáš hraním.</p></li>
+      <li class="card"><h3><span class="dot" aria-hidden="true"></span><span data-i18n="b3_h">Na tah máš čas</span></h3><p data-i18n="b3_p">Souboje jsou tahové. V aréně a s bossy volbu tahu neomezuje žádný časovač; jen v duelech s přítelem má tah časový limit.</p></li>
+      <li class="card"><h3><span class="dot" aria-hidden="true"></span><span data-i18n="b4_h">Souboje i bez internetu</span></h3><p data-i18n="b4_p">Souboje v aréně i s bossy běží přímo v telefonu. Připojení potřebují duely, žebříčky, nákupy, cloudové uložení, aktualizace a sezónní akce.</p></li>
+      <li class="card"><h3><span class="dot" aria-hidden="true"></span><span data-i18n="b5_h">Bosse si prohlédneš předem</span></h3><p data-i18n="b5_p">Vlastnosti bosse a jeho pomocníky vidíš předem a vztahy kategorií najdeš přímo ve hře.</p></li>
+      <li class="card"><h3><span class="dot" aria-hidden="true"></span><span data-i18n="b6_h">Česká hra</span></h3><p data-i18n="b6_p">Vydává ji Jan Křížek a hraje se česky, anglicky nebo polsky.</p></li>
+    </ul>
+
+    <div class="card c-yellow" style="margin-top:16px">
+      <h3 data-i18n="shop_h">Co se dá koupit</h3>
+      <p data-i18n="shop_p1">Nákupy jsou dobrovolné a platí se přes Google Play. Obchod nabízí velké lektvary a jejich 30denní zásoby, XP boosty, násobiče jellymass, další místa ve stáji a balíčky z nich. Během akcí i vzácné doplňky. Doplňky mění vzhled a dávají skleničku džusu navíc (viz Doplňky výše).</p>
+      <p data-i18n="shop_p2">Na záložce Jellearch se prodává Premium: na daný měsíc přidá k Jellearchu bonusové odměny (velké lektvary, místa ve stáji a doplněk měsíce). Žádná z nich není jelly.</p>
+      <p data-i18n="shop_p3">Nákupy umí tvůj postup urychlit. Léčivé lektvary, boosty i násobiče se dají získat také hraním.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="stahnout">
+  <div class="wrap">
+    <h2 data-i18n="cta_h">Stáhni si Juicelings</h2>
+    <p data-i18n="cta_p">Pro telefony s Androidem. Stažení je zdarma, nákupy ve hře jsou volitelné.</p>
+    <a class="betabtn" href="https://play.google.com/store/apps/details?id=com.juicelings.game" target="_blank" rel="noopener" data-i18n="beta_btn">Vyzkoušej v otevřeném testu na Google Play</a>
+    <p class="betanote" data-i18n="beta_note">Hra je v otevřeném testu (beta) pro Česko, Slovensko a Polsko. Může se ještě měnit.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2 data-i18n="faq_h">Časté otázky</h2>
+    <details><summary data-i18n="q1">Kolik hra stojí?</summary><p data-i18n="a1">Stažení je zdarma. Ve hře jsou volitelné nákupy přes Google Play.</p></details>
+    <details><summary data-i18n="q2">Jsou ve hře reklamy?</summary><p data-i18n="a2">Ne.</p></details>
+    <details><summary data-i18n="q3">Pro koho je hra určená?</summary><p data-i18n="a3">Pro hráče od 16 let. Není zaměřená na děti.</p></details>
+    <details><summary data-i18n="q4">Kde ji stáhnu a co k tomu potřebuji?</summary><p data-i18n="a4">Na Google Play, aktuálně v Česku, na Slovensku a v Polsku. Potřebuješ Android 7.1 nebo novější. Hraje se na šířku.</p></details>
+    <details><summary data-i18n="q5">Dá se hrát bez internetu?</summary><p data-i18n="a5">Souboje v aréně a s bossy ano, duely ne. Internet je potřeba ke stažení a aktualizacím, k duelům a žebříčkům, k nákupům, ke cloudovému uložení a k otevření sezónních akcí.</p></details>
+    <details><summary data-i18n="q6">V jakých jazycích hra je?</summary><p data-i18n="a6">Čeština, angličtina a polština. Jiné texty než české jsou ve hře přeložené strojově.</p></details>
+    <details><summary data-i18n="q7">Přijdu o postup, když změním telefon?</summary><p data-i18n="a7">Postup je uložený v telefonu. Když se přihlásíš do Google Play Games, uloží se i kopie do cloudu, kterou můžeš na novém telefonu obnovit. Pozor: pokud ve hře začneš postup znovu, smažou se i koupené věci.</p></details>
+    <details><summary data-i18n="q8">Proč hra chce přístup k fyzické aktivitě?</summary><p data-i18n="a8">Jen pro počítání kroků, a jen když si ho sám zapneš. Kroky zalévají semínka a přinášejí léčivé lektvary. Hra nečte polohu. Bez oprávnění funguje všechno ostatní stejně.</p></details>
+    <details><summary data-i18n="q9">Sbíráte o mně data?</summary><p data-i18n="a9">Statistiky o hraní a hlášení o pádech se posílají jen s tvým souhlasem a můžeš ho kdykoli vypnout v Nastavení. Hra nemá vlastní účet. Podrobnosti jsou v zásadách ochrany soukromí.</p></details>
+    <details><summary data-i18n="q10">Dá se vypnout zvuk?</summary><p data-i18n="a10">Ano. Zvukové efekty vypneš v Nastavení. Jemné zvuky menu (tlačítka, záložky, dveře, vyzvednutí odměn, Šatník, nákupy) se řídí stejným vypínačem.</p></details>
+    <div class="faq-ask">
+      <p data-i18n="ask_p">Nenašel jsi odpověď? Zkus vyhledávání v textech hry a webu.</p>
+      <button type="button" class="askbtn" data-bot-open aria-controls="bot" aria-expanded="false" data-i18n="ask_btn">Zeptej se</button>
+    </div>
+  </div>
+</section>
+
+<section id="soukromi">
+  <div class="wrap">
+    <h2 data-i18n="priv_h">Soukromí a kontakt</h2>
+    <div class="grid two">
+      <div class="card c-blue">
+        <h3 data-i18n="priv_h3">Ochrana soukromí</h3>
+        <p><a data-href="privacy" href="https://kamzik911.github.io/juicelings-legal/cs.html" data-i18n="priv_link">Zásady ochrany osobních údajů</a></p>
+        <p><a data-href="delete" href="https://kamzik911.github.io/juicelings-legal/delete-data-cs.html" data-i18n="del_link">Smazání dat</a></p>
+      </div>
+      <div class="card c-violet">
+        <h3 data-i18n="contact_h">Kontakt</h3>
+        <p data-i18n="contact_p">Dotazy ke hře i k soukromí:</p>
+        <p><a href="mailto:jan.krizek@kupiqa.cz">jan.krizek@kupiqa.cz</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Juicelings: Fruit Battles · Jan Křížek</p>
+    <p data-i18n="foot_nocookie">Tato stránka nepoužívá cookies ani analytiku.</p>
+    <p data-i18n="foot_tm">Google Play a logo Google Play jsou ochranné známky společnosti Google LLC.</p>
+  </div>
+</footer>
+
+<div class="bot" id="bot" role="dialog" aria-modal="false" aria-labelledby="bot-h" hidden>
+  <div class="bot-head">
+    <h2 class="bot-title" id="bot-h" tabindex="-1" data-i18n="bot_h">Zeptej se</h2>
+    <button type="button" class="bot-x" id="bot-x" data-i18n-label="bot_close" aria-label="Zavřít"><span aria-hidden="true">×</span></button>
+  </div>
+  <div class="bot-body">
+    <p class="bot-note" data-i18n="bot_note">Hledá v hotových textech hry a webu přímo ve tvém prohlížeči a nic se neodesílá. Jde o jednoduché vyhledávání, ne o umělou inteligenci.</p>
+    <form class="bot-form" id="bot-form" role="search" autocomplete="off">
+      <label for="bot-q" data-i18n="bot_search_l">Hledej v textech</label>
+      <div class="bot-row">
+        <input type="search" id="bot-q" maxlength="80" enterkeyhint="search" data-i18n-ph="bot_ph" placeholder="např. šatník, kroky, aura">
+        <button type="submit" class="bot-go" data-i18n="bot_go">Hledat</button>
+      </div>
+    </form>
+    <p class="bot-status" id="bot-status" role="status" aria-live="polite"></p>
+    <button type="button" class="bot-back" id="bot-back" hidden data-i18n="bot_back">← Zpět na témata</button>
+    <div id="bot-out"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+// Czech lives in the HTML above; here are only the other languages, plus the strings Czech cannot take from the page.
+var T = {
+cs:{ title:"Juicelings: Fruit Battles – ovocné souboje pro Android", desc:"Sbírej ovocné jelly a veď je do tahových soubojů tři na tři. Bez reklam. Pro Android, 16+.", badge:"Nyní na Google Play",
+bot_found:"Nalezeno odpovědí: {n}", bot_none:"Nic nenalezeno.", bot_fb_h:"Odpověď nenalezena",
+bot_fb_p:"Zkus jiné slovo nebo vyber téma. Ve hře najdeš nápovědu pod písmenem „i“ (Info). Můžeš také napsat na", bot_more:"Další v tématu", bot_loading:"Načítám…" },
+en:{ title:"Juicelings: Fruit Battles – a fruit battle game for Android", desc:"Collect fruity jellies and lead them into turn-based 3v3 battles. No ads. For Android, 16+.", badge:"Get it on Google Play",
+ask_btn:"Ask", ask_p:"Did not find your answer? Try searching the texts of the game and the site.",
+bot_h:"Ask", bot_note:"Searches ready-made texts of the game and this site right in your browser, and nothing is sent anywhere. It is a simple search, not artificial intelligence.",
+bot_search_l:"Search the texts", bot_ph:"e.g. wardrobe, steps, aura", bot_go:"Search", bot_back:"← Back to topics", bot_close:"Close",
+bot_found:"Answers found: {n}", bot_none:"Nothing found.", bot_fb_h:"No answer found",
+bot_fb_p:"Try another word or pick a topic. In the game, help is under the letter “i” (Info). You can also write to", bot_more:"More in this topic", bot_loading:"Loading…",
+skip:"Skip to content", nav_game:"The game", nav_how:"How to play", nav_why:"Why play", nav_media:"In action", nav_faq:"FAQ",
+alt_hero:"The game's start screen: the Juicelings logo and two teams of three fruit jellies facing each other",
+hero_lead:"Fruit Battles: collect fruity jellies and lead them into turn-based three-on-three fights.",
+pill_landscape:"Played in landscape", pill_noads:"No ads", pill_iap:"Optional purchases",
+game_h:"What is Juicelings",
+game_p1:"Juicelings is a game about fruit on legs. Every jelly has its own attack, defence and special. You put three of them in a team and take turns against an opposing team.",
+game_p2:"You will meet 40 kinds of fruit jellies in 13 botanical categories. Each category is strong against three others, weak against three others and even against the rest.",
+game_p3:"Every jelly also has a role: Attacker, Defender or Support.",
+cats_label:"Fruit categories",
+cat1:"Pome", cat2:"Stone", cat3:"Berry", cat4:"Citrus", cat5:"Cluster", cat6:"Nut", cat7:"Palm", cat8:"Thorn", cat9:"Melon", cat10:"Solanum", cat11:"Pulp", cat12:"Grape", cat13:"Banana",
+how_h:"How to play",
+fight_h:"Three-on-three fights",
+fight_p1:"Each round you pick a jelly, its move and a target. The attack is free; the special needs a full charge meter. Which moves meet in a round decides who strikes first.",
+fight_p2:"A jelly that acted last round rests now. It also matters who stands in front and who in the back row. In the arena you climb an endless ladder of levels.",
+alt_team:"Picking a team before a fight: three places for your jellies and the enemy team",
+collect_h:"Collecting fruit jellies",
+collect_p1:"After you beat a boss, a new jelly may want to join – take it or leave it. More come from seeds in the Garden, from some quests and from day 7 of the Jelly chain.",
+collect_p2:"Your jellies earn XP and levels. You unlock the special of a caught jelly in the Barracks for jellymass. On the first weekend of the month a caught jelly can come in a rare colour – it is only a different colour.",
+alt_catch:"A catch card: a pear with the buttons to take it or leave it",
+boss_h:"Boss fights",
+boss_p1:"Pick your opponent on the bosses board. Before the fight you can see its traits and the helpers it brings – for example the Hard shell, which only a special cracks.",
+boss_p2:"More stars mean a tougher boss and a better prize. There is also the Monthly raid: a giant whose pool of HP you chip away over the whole month.",
+garg_p1:"A challenge for advanced players. It stands on set days of the week, in five grades, G1 to G5. It starts frozen behind its helpers; when they fall it wakes, swallows them and fights on alone.",
+garg_p2:"Only special G jellies fight it, and once the Gargantua wakes up you can Swell one of them.",
+alt_garg:"Choosing a Gargantua: grades G1 to G5 on the left, two Gargantua cards and the attempts left",
+quest_h:"Quests",
+quest_p1:"Three new daily quests arrive every midnight. A finished quest you forget to claim is paid out the next day.",
+quest_p2:"Plus weekly goals, the Jelly chain and one-off Milestones. The game shows you every reward right where you get it.",
+arch_p1:"A monthly trail of cards. Arena wins (levels beaten for the first time), boss wins and other achievements earn points that fill the cards. A card's task adds extra points.",
+arch_p2:"You claim the rewards: jellymass, potions and a new jelly. Every tenth card is a Milestone with a better reward. The paid Premium adds bonus rewards for that month: large potions, stable places and the accessory of the month. None of them is a jelly.",
+alt_arch:"The Jellearch trail with cards, points and tasks (Czech game interface)",
+garden_h:"Garden and juice",
+garden_p1:"A seed grows when you pour juice on it or when you walk – never by itself. Pick it when it is ripe and choose a jelly.",
+garden_p2:"Step counting is optional and the game switches it on only with your permission.",
+alt_garden:"The garden with a ripe seed, the seed bag and the water barrel (Czech game interface)",
+care_h:"Looking after your team",
+care_p1:"Hurt jellies keep the HP they finished the fight with, and potions heal them. Every midnight you also get free green potions – they heal over time, even with the game closed.",
+care_p2:"Weaker jellies catch up in Training, the Arena's second mode: no wounds and no potions.",
+alt_stable:"Your stable with cards of many kinds of fruit jellies",
+acc_h:"Accessories and the Wardrobe",
+acc_p1:"In the Wardrobe on a jelly's card you can dress it up: caps, crowns, a pack or a jingle bell. Your jelly stands in the middle and each accessory has its own window. Drag an accessory into its window, or tap its icon, and drag it back to take it off.",
+acc_p2:"The accessories are drawn in the jelly style, adapt to the shape of the figure and change only the look; only some do not fit certain fruit. A jelly in your battle team that wears one brings an extra glass of juice with the first fight of the day.",
+acc_p3:"Each piece is worn by one jelly at a time. A jelly can wear at most one on its head, one on its neck and one on its back.",
+acc_p4:"Accessories come from Christmas quests and bosses during the event; the shop sells rare pieces during the event; Premium in the Jellearch adds the accessory of the month.",
+acc_p5:"The aura is a separate item, not a piece worn on the body. It protects the jelly in battle, lasts several battles and can be refilled for jellymass. You put it on in the Wardrobe, in the Armor window, and you earn it by beating the Gargantua.",
+acc1:"Santa cap", acc2:"Star cap", acc3:"Antlers", acc4:"Jingle bell", acc5:"Gift pack", acc6:"Leaf cap", acc7:"Leaf crown",
+rk_h:"How to appear on the leaderboards", rk_i:"The leaderboards show only players who are signed in to Google Play Games and have a public profile there.", rk1:"In the game open Settings → Cloud save → Connect. This signs you in to Google Play Games.", rk2:"In the Google Play Games app open your profile → Privacy and settings and turn off “Set profile as private”. The menu names are decided by Google and may differ.", rk3:"Go back to the hall in the game: your score is sent. Open the leaderboard with the trophy button.", rk_p:"With a private profile the score is saved, but neither you nor other players see it in the table.", rk_q:"Cannot see anything? Ask",
+ar_h:"Arena and hall", ar_p:"Battles take place on a lawn in front of a stand full of fans. Between fights you return to the hall among the trees, where the doors lead to the parts of the game.", alt_ar1:"The arena: four jellies on round platforms on the lawn, a stand with spectators above and a big wheel with the round number", cap_ar1:"The arena: a battle on the lawn in front of the stand.", alt_ar2:"The hall: three big trees with doors in their trunks, with Quests and the jelly count at the bottom", cap_ar2:"The hall: doors to the parts of the game in the tree trunks.", alt_ar3:"Animation: jellies are poured from taps onto the platforms in the arena", cap_ar3:"Jellies are poured into the arena from taps.", alt_ar4:"Animation: a defeated jelly falls off its platform", cap_ar4:"A defeated jelly falls off its platform.", beta_btn:"Try it in the open test on Google Play",
+beta_note:"The game is in open testing (beta) for Czechia, Slovakia and Poland. It may still change.",
+pill_beta:"Open test (beta)",
+nw_h:"What is new (versions 1.0.4 to 1.0.6)",
+nw1:"1.0.6: on a Gargantua day you can win up to 3 battles; after a win only the beaten Gargantua closes, the others stay open while you have attempts left.",
+nw2:"1.0.5: a new look for the hall, arena, menus and battle screens. Hold the Monthly or Jellearch tab to claim everything at once.",
+nw3:"1.0.4: safer progress (if the game cannot load your progress, it offers to restore from the cloud instead of quietly starting anew) and more reliable cloud backup.",
+nav_news:"News", news_h:"What's new", news_v:"Leaderboards (since version 1.0.3)", n1:"Boss leaderboards: every star level from 1 to 10 has its own leaderboard ranked by number of wins. Open it with the trophy button on the Bosses screen.", n2:"Gargantua leaderboards: grades G1 to G5, ranked by number of wins.", n3:"Jellymass leaderboards: “This week” (a new week starts on Sunday morning) and “Overall” (Jellymass Hunters). The trophy button is in the hall next to the purse. Only jellymass earned by playing counts; duels, the bonus from a purchased multiplier and the Premium branch do not.", n4:"A new duel leaderboard window (Best Fruiters): an overview of your own results, the podium and a list.", n5:"Every leaderboard window has an “i” help button that explains how it is counted.", n6:"New icons: the trophy stands for leaderboards, the pear for the Monthly raid and the bow for accessories. The little crown stays only with the Bosses.", n7:"Leaderboards require signing in to Google Play Games. Other players see your name and score.",
+why_h:"Why try Juicelings",
+b1_h:"No ads", b1_p:"The game shows no ads and uses no advertising ID.",
+b2_h:"Free healing too", b2_p:"Free green potions arrive every midnight, and you earn more potions by playing.",
+b3_h:"Take your time", b3_p:"Fights are turn-based. In the arena and against bosses no timer limits your choice of move; only live duels with a friend have a time limit per move.",
+b4_h:"Fights work offline", b4_p:"Arena and boss fights run on your phone. Duels, leaderboards, purchases, cloud save, updates and seasonal events need a connection.",
+b5_h:"Scout the boss first", b5_p:"A boss's traits and helpers are shown in advance, and the category match-ups are in the game.",
+b6_h:"Made in Czechia", b6_p:"Published by Jan Křížek; play it in Czech, English or Polish.",
+shop_h:"What you can buy",
+shop_p1:"Purchases are optional and paid through Google Play. The shop offers large potions and 30-day supplies of them, XP boosts, jellymass multipliers, extra stable places and bundles of these. During events also rare accessories. Accessories change the look and bring an extra glass of juice (see Accessories above).",
+shop_p2:"The Jellearch tab sells Premium, which adds bonus rewards to the Jellearch for that month (large potions, stable places and the accessory of the month). None of them is a jelly.",
+shop_p3:"Purchases can speed up your progress. Healing potions, boosts and multipliers can also be earned by playing.",
+media_h:"The game in action", media_p:"Real footage from the game, shown with the Czech interface. Some shots show the Christmas decorations of the arena.",
+alt_a1:"Animation: a strawberry attacks the enemy with a stream of juice", cap_a1:"The strawberry's attack.",
+alt_a2:"Animation: a plum attacks the enemy", cap_a2:"The plum's attack.",
+alt_a3:"Animation: the Victory window with the jellies gaining XP", cap_a3:"After a win your jellies gain XP.",
+cta_h:"Download Juicelings", cta_p:"For Android phones. Free to download, in-game purchases are optional.",
+faq_h:"Frequently asked questions",
+q1:"How much does the game cost?", a1:"It is free to download. There are optional purchases through Google Play.",
+q2:"Are there ads?", a2:"No.",
+q3:"Who is the game for?", a3:"For players aged 16 and over. It is not directed at children.",
+q4:"Where do I get it and what do I need?", a4:"On Google Play, currently in Czechia, Slovakia and Poland. You need Android 7.1 or newer. The game is played in landscape.",
+q5:"Can I play without the internet?", a5:"Arena and boss fights, yes; duels, no. You need the internet to download and update the game, for duels and leaderboards, for purchases, for cloud save and to open seasonal events.",
+q6:"Which languages does the game have?", a6:"Czech, English and Polish. In-game texts other than Czech are machine-translated.",
+q7:"Will I lose my progress if I change phones?", a7:"Progress is stored on your phone. If you sign in to Google Play Games, a copy is also saved to the cloud and can be restored on a new phone. Note: if you restart your progress in the game, bought items are removed too.",
+q8:"Why does the game ask for physical activity access?", a8:"Only to count steps, and only if you switch it on yourself. Steps water your seeds and bring healing potions. The game does not read your location. Without the permission everything else works the same.",
+q9:"Do you collect data about me?", a9:"Gameplay statistics and crash reports are sent only with your consent, and you can switch it off in Settings at any time. The game has no account of its own. Details are in the privacy policy.",
+q10:"Can I turn the sound off?", a10:"Yes. You switch the sound effects off in Settings. The soft menu sounds (buttons, tabs, doors, claiming rewards, the Wardrobe, purchases) follow the same switch.",
+priv_h:"Privacy and contact", priv_h3:"Privacy", priv_link:"Privacy policy", del_link:"Delete your data",
+contact_h:"Contact", contact_p:"Questions about the game or privacy:",
+foot_nocookie:"This page uses no cookies and no analytics.",
+foot_tm:"Google Play and the Google Play logo are trademarks of Google LLC." },
+pl:{ title:"Juicelings: Fruit Battles – owocowe walki na Androida", desc:"Zbieraj owocowe jelly i prowadź je do turowych walk trzech na trzech. Bez reklam. Na Androida, 16+.", badge:"Pobierz z Google Play",
+ask_btn:"Zapytaj", ask_p:"Nie znalazłeś odpowiedzi? Spróbuj wyszukać w tekstach gry i strony.",
+bot_h:"Zapytaj", bot_note:"Przeszukuje gotowe teksty gry i strony w twojej przeglądarce i nic nie jest nigdzie wysyłane. To proste wyszukiwanie, a nie sztuczna inteligencja.",
+bot_search_l:"Szukaj w tekstach", bot_ph:"np. garderoba, kroki, aura", bot_go:"Szukaj", bot_back:"← Wróć do tematów", bot_close:"Zamknij",
+bot_found:"Znalezione odpowiedzi: {n}", bot_none:"Nic nie znaleziono.", bot_fb_h:"Nie znaleziono odpowiedzi",
+bot_fb_p:"Spróbuj innego słowa albo wybierz temat. W grze pomoc znajdziesz pod literą „i” (Info). Możesz też napisać na", bot_more:"Więcej w tym temacie", bot_loading:"Wczytuję…",
+skip:"Przejdź do treści", nav_game:"O grze", nav_how:"Jak grać", nav_why:"Zalety", nav_media:"Z gry", nav_faq:"Pytania",
+alt_hero:"Ekran startowy gry: logo Juicelings i dwie trójki owocowych jelly naprzeciw siebie",
+hero_lead:"Owocowe walki: zbieraj owocowe jelly i prowadź je do turowych starć trzech na trzech.",
+pill_landscape:"Gra w poziomie", pill_noads:"Bez reklam", pill_iap:"Opcjonalne zakupy",
+game_h:"Czym jest Juicelings",
+game_p1:"Juicelings to gra o owocach na nogach. Każde jelly ma własny atak, obronę i specjał. Z trzech układasz drużynę i walczysz turowo z drużyną przeciwnika.",
+game_p2:"Spotkasz 40 rodzajów owocowych jelly w 13 kategoriach botanicznych. Każda kategoria jest silna wobec trzech innych, słaba wobec trzech innych i wyrównana wobec reszty.",
+game_p3:"Każde jelly ma też rolę: Napastnik, Obrońca albo Wsparcie.",
+cats_label:"Kategorie owoców",
+cat1:"Ziarnkowe", cat2:"Pestkowce", cat3:"Jagodowe", cat4:"Cytrusy", cat5:"Grona", cat6:"Orzechy", cat7:"Palmowe", cat8:"Kolczaste", cat9:"Dyniowate", cat10:"Psiankowate", cat11:"Miąższowe z nasionami", cat12:"Winogrona", cat13:"Banany",
+how_h:"Jak grać",
+fight_h:"Walka trzech na trzech",
+fight_p1:"W każdej rundzie wybierasz jelly, jego ruch i cel. Atak jest darmowy, specjał wymaga pełnego miernika ładunku. O tym, kto uderzy pierwszy, decyduje to, jakie ruchy spotkają się w rundzie.",
+fight_p2:"Jelly, które działało w poprzedniej rundzie, teraz odpoczywa. Liczy się też, kto stoi z przodu, a kto w tylnym rzędzie. Na arenie wspinasz się po niekończącej się drabince poziomów.",
+alt_team:"Wybór drużyny przed walką: trzy miejsca na twoje jelly i drużyna przeciwnika",
+collect_h:"Zbieranie owocowych jelly",
+collect_p1:"Po wygranej z bossem nowe jelly może chcieć dołączyć – weź je albo zostaw. Kolejne dają nasionka w Ogrodzie, niektóre zadania i 7. dzień Łańcucha.",
+collect_p2:"Twoje jelly zdobywają XP i poziomy. Specjał złapanego jelly odblokujesz w Koszarach za jellymass. W pierwszy weekend miesiąca złowione jelly może mieć rzadki kolor – to tylko inny kolor.",
+alt_catch:"Karta zdobyczy: gruszka i przyciski, by ją wziąć albo zostawić",
+boss_h:"Walki z bossami",
+boss_p1:"Na tablicy bossów wybierasz przeciwnika. Jeszcze przed walką widzisz jego cechy i pomocników, których przyprowadza – na przykład Twardą skorupę, którą rozbija tylko specjał.",
+boss_p2:"Więcej gwiazdek to twardszy boss i lepsza nagroda. Jest też Miesięczny rajd: olbrzym, którego pulę HP uszczuplasz przez cały miesiąc.",
+garg_p1:"Wyzwanie dla zaawansowanych. Stoi w wybrane dni tygodnia, w pięciu stopniach od G1 do G5. Zaczyna zamrożony za swoimi pomocnikami; gdy padną, budzi się, pochłania ich i walczy dalej sam.",
+garg_p2:"Przeciw niemu stają tylko specjalne G jelly, a gdy Gargantua się obudzi, możesz nadmuchać jedno z nich (przycisk Nadmij).",
+alt_garg:"Wybór Gargantui: stopnie G1 do G5 po lewej, dwie karty Gargantui i liczba pozostałych prób (angielski interfejs gry)",
+quest_h:"Zadania",
+quest_p1:"Każdego dnia o północy pojawiają się trzy nowe zadania dzienne. Wykonane zadanie, którego nie odbierzesz, zostanie wypłacone następnego dnia.",
+quest_p2:"Do tego cele tygodniowe, Łańcuch i jednorazowe Cele. Gra pokazuje każdą nagrodę tam, gdzie ją dostajesz.",
+arch_p1:"Miesięczna ścieżka kart. Wygrane na arenie (poziomy pokonane po raz pierwszy), z bossami i inne osiągnięcia dają punkty, które napełniają karty. Zadanie na karcie dodaje punkty bonusowe.",
+arch_p2:"Nagrody odbierasz sam: jellymass, eliksiry i nowe jelly. Co dziesiąta karta to Kamień milowy z lepszą nagrodą. Płatne Premium dodaje na dany miesiąc nagrody bonusowe: duże eliksiry, miejsca w stajni i dodatek miesiąca. Żadna z nich nie jest jelly.",
+alt_arch:"Ścieżka Jellearch z kartami, punktami i zadaniami (czeski interfejs gry)",
+garden_h:"Ogród i sok",
+garden_p1:"Nasionko rośnie, gdy podlewasz je sokiem albo gdy chodzisz – samo nie rośnie. Dojrzałe zrywasz i wybierasz jelly.",
+garden_p2:"Liczenie kroków jest dobrowolne i gra włącza je tylko za twoją zgodą.",
+alt_garden:"Ogród z dojrzałym nasionkiem, torbą nasionek i beczką z wodą (czeski interfejs gry)",
+care_h:"Dbanie o drużynę",
+care_p1:"Ranne jelly zachowują HP, z którym skończyły walkę, a leczą je eliksiry. Co północ dostajesz też darmowe zielone eliksiry – leczą stopniowo, nawet gdy gra jest zamknięta.",
+care_p2:"Słabsze jelly nadrabiają zaległości na Treningu, drugim trybie Areny: bez ran i bez eliksirów.",
+alt_stable:"Stajnia z kartami wielu rodzajów owocowych jelly",
+acc_h:"Dodatki i Garderoba",
+acc_p1:"W Garderobie na karcie jelly możesz je ubrać: w czapkę albo koronę, dać mu plecak lub dzwoneczek. Twoje jelly stoi pośrodku, a każdy dodatek ma swoje okienko. Przeciągnij dodatek do okienka albo dotknij jego ikony, a przeciągnięciem z powrotem go zdejmiesz.",
+acc_p2:"Dodatki są narysowane w stylu jelly, dopasowują się do kształtu postaci i zmieniają tylko wygląd; tylko niektóre nie pasują do pewnych owoców. Jelly w drużynie bojowej, które jakiś nosi, przynosi przy pierwszej walce dnia dodatkową szklankę soku.",
+acc_p3:"Każdy element nosi naraz tylko jedno jelly. Na głowie, szyi i plecach jelly może mieć najwyżej po jednym.",
+acc_p4:"Dodatki dają świąteczne zadania i bossowie w czasie wydarzenia; w sklepie w czasie wydarzenia sprzedawane są rzadkie elementy; Premium w Jellearch dodaje dodatek miesiąca.",
+acc_p5:"Aura to osobna rzecz, nie element noszony na ciele. Chroni jelly w walce, starcza na kilka walk i można ją uzupełnić za jellymass. Zakładasz ją w Garderobie w okienku Obrona, a zdobywasz za wygrane z Gargantuą.",
+acc1:"Czapka mikołajkowa", acc2:"Czapka z gwiazdą", acc3:"Poroże", acc4:"Dzwoneczek", acc5:"Plecak z prezentami", acc6:"Liściasta czapka", acc7:"Liściasta korona",
+rk_h:"Jak pojawić się w rankingach", rk_i:"Rankingi pokazują tylko graczy zalogowanych do Google Play Games, którzy mają tam publiczny profil.", rk1:"W grze otwórz Ustawienia → Zapis w chmurze → Połącz. To loguje cię do Google Play Games.", rk2:"W aplikacji Google Play Games otwórz swój profil → Prywatność i ustawienia i wyłącz „Ustaw profil jako prywatny”. Nazwy menu ustala Google i mogą się różnić.", rk3:"Wróć w grze do holu: wynik zostanie wysłany. Ranking otworzysz przyciskiem z pucharem.", rk_p:"Przy prywatnym profilu wynik jest zapisywany, ale ani ty, ani inni gracze nie widzicie go w tabeli.", rk_q:"Nic nie widzisz? Zapytaj",
+ar_h:"Arena i hala", ar_p:"Walki odbywają się na trawniku przed trybuną pełną kibiców. Między walkami wracasz do hali wśród drzew, gdzie drzwi prowadzą do poszczególnych części gry.", alt_ar1:"Arena: cztery jelly na okrągłych platformach na trawniku, nad nimi trybuna z widzami i duże koło z numerem rundy", cap_ar1:"Arena: walka na trawniku przed trybuną.", alt_ar2:"Hala: trzy duże drzewa z drzwiami w pniach, na dole Zadania i liczba jelly", cap_ar2:"Hala: drzwi do części gry w pniach drzew.", alt_ar3:"Animacja: jelly wlewają się z kranów na platformy w arenie", cap_ar3:"Jelly wlewają się do areny z kranów.", alt_ar4:"Animacja: pokonana jelly spada z platformy", cap_ar4:"Pokonana jelly spada z platformy.", beta_btn:"Wypróbuj w otwartym teście w Google Play",
+beta_note:"Gra jest w otwartym teście (beta) w Czechach, na Słowacji i w Polsce. Może się jeszcze zmieniać.",
+pill_beta:"Otwarty test (beta)",
+nw_h:"Co nowego (wersje 1.0.4 do 1.0.6)",
+nw1:"1.0.6: w dzień Gargantui możesz wygrać do 3 walk; po wygranej zamyka się tylko pokonana Gargantua, pozostałe zostają otwarte, dopóki masz próby.",
+nw2:"1.0.5: nowy wygląd hali, areny, menu i ekranów walki. Przytrzymaj kartę Miesięczne lub Jellearch, aby odebrać wszystko naraz.",
+nw3:"1.0.4: bezpieczniejszy postęp (gdy gra nie może wczytać postępu, proponuje odzyskanie z chmury zamiast po cichu zaczynać od nowa) i niezawodniejsza kopia w chmurze.",
+nav_news:"Nowości", news_h:"Nowości", news_v:"Rankingi (od wersji 1.0.3)", n1:"Rankingi bossów: każdy poziom gwiazdek od 1 do 10 ma własny ranking według liczby zwycięstw. Otworzysz go przyciskiem z pucharem na ekranie Bossowie.", n2:"Rankingi Gargantui: stopnie od G1 do G5, według liczby zwycięstw.", n3:"Rankingi jellymass: „W tym tygodniu” (nowy tydzień zaczyna się w niedzielę rano) i „Ogółem” (Jellymass Hunters). Przycisk z pucharem znajdziesz w holu obok sakiewki. Liczy się jellymass zdobyty w grze; pojedynki, premia z kupionego mnożnika i gałąź Premium się nie liczą.", n4:"Nowe okno rankingu pojedynków (Best Fruiters): przegląd twoich wyników, podium i lista.", n5:"W każdym oknie rankingu jest pomoc „i”, która wyjaśnia, jak się liczy.", n6:"Nowe ikony: puchar oznacza rankingi, gruszka miesięczny rajd, a kokardka dodatki. Koronka zostaje tylko przy Bossach.", n7:"Rankingi wymagają zalogowania do Google Play Games. Inni gracze widzą twoją nazwę i wynik.",
+why_h:"Dlaczego warto spróbować",
+b1_h:"Bez reklam", b1_p:"Gra nie wyświetla reklam i nie używa identyfikatora reklamowego.",
+b2_h:"Leczenie także za darmo", b2_p:"Co północ dostajesz darmowe zielone eliksiry, a kolejne zdobywasz, grając.",
+b3_h:"Masz czas na ruch", b3_p:"Walki są turowe. Na arenie i w walkach z bossami żaden licznik nie ogranicza wyboru ruchu; tylko w pojedynkach z przyjacielem ruch ma limit czasu.",
+b4_h:"Walki bez internetu", b4_p:"Walki na arenie i z bossami działają w telefonie. Internetu wymagają pojedynki, rankingi, zakupy, zapis w chmurze, aktualizacje i wydarzenia sezonowe.",
+b5_h:"Najpierw poznaj bossa", b5_p:"Cechy bossa i jego pomocników widzisz z góry, a zależności między kategoriami znajdziesz w grze.",
+b6_h:"Czeska gra", b6_p:"Wydaje ją Jan Křížek; zagrasz po czesku, angielsku lub polsku.",
+shop_h:"Co można kupić",
+shop_p1:"Zakupy są dobrowolne i płatne przez Google Play. Sklep oferuje duże eliksiry i ich 30-dniowe zapasy, boosty XP, mnożniki jellymass, dodatkowe miejsca w stajni i pakiety z nich. Podczas wydarzeń także rzadkie dodatki. Dodatki zmieniają wygląd i dają dodatkową szklankę soku (zob. Dodatki wyżej).",
+shop_p2:"Na karcie Jellearch sprzedawane jest Premium, które na dany miesiąc dodaje do Jellearch nagrody bonusowe (duże eliksiry, miejsca w stajni i dodatek miesiąca). Żadna z nich nie jest jelly.",
+shop_p3:"Zakupy mogą przyspieszyć twoje postępy. Eliksiry, boosty i mnożniki można też zdobyć, grając.",
+media_h:"Z gry", media_p:"Prawdziwe ujęcia z gry z czeskim interfejsem. Na niektórych widać świąteczną dekorację areny.",
+alt_a1:"Animacja: truskawka atakuje przeciwnika strumieniem soku", cap_a1:"Atak truskawki.",
+alt_a2:"Animacja: śliwka atakuje przeciwnika", cap_a2:"Atak śliwki.",
+alt_a3:"Animacja: okno zwycięstwa, jelly zdobywają XP", cap_a3:"Po wygranej jelly zdobywają XP.",
+cta_h:"Pobierz Juicelings", cta_p:"Na telefony z Androidem. Pobranie jest darmowe, zakupy w grze są opcjonalne.",
+faq_h:"Częste pytania",
+q1:"Ile kosztuje gra?", a1:"Pobranie jest darmowe. W grze są opcjonalne zakupy przez Google Play.",
+q2:"Czy w grze są reklamy?", a2:"Nie.",
+q3:"Dla kogo jest gra?", a3:"Dla graczy od 16 lat. Nie jest skierowana do dzieci.",
+q4:"Skąd ją pobrać i czego potrzebuję?", a4:"Z Google Play, obecnie w Czechach, na Słowacji i w Polsce. Potrzebujesz Androida 7.1 lub nowszego. Gra się w poziomie.",
+q5:"Czy można grać bez internetu?", a5:"Walki na arenie i z bossami tak, pojedynki nie. Internet jest potrzebny do pobrania i aktualizacji, pojedynków i rankingów, zakupów, zapisu w chmurze i otwarcia wydarzeń sezonowych.",
+q6:"W jakich językach jest gra?", a6:"Po czesku, angielsku i polsku. Teksty w grze inne niż czeskie są przetłumaczone maszynowo.",
+q7:"Czy stracę postępy po zmianie telefonu?", a7:"Postępy są zapisane w telefonie. Po zalogowaniu do Google Play Games kopia trafia też do chmury i można ją przywrócić na nowym telefonie. Uwaga: jeśli zaczniesz w grze od nowa, kupione rzeczy też zostaną usunięte.",
+q8:"Dlaczego gra prosi o dostęp do aktywności fizycznej?", a8:"Tylko do liczenia kroków i tylko wtedy, gdy sam to włączysz. Kroki podlewają nasionka i dają eliksiry lecznicze. Gra nie odczytuje lokalizacji. Bez tego uprawnienia reszta działa tak samo.",
+q9:"Czy zbieracie dane o mnie?", a9:"Statystyki gry i raporty o awariach są wysyłane tylko za twoją zgodą, którą możesz w każdej chwili wyłączyć w Ustawieniach. Gra nie ma własnego konta. Szczegóły są w polityce prywatności.",
+q10:"Czy można wyłączyć dźwięk?", a10:"Tak. Efekty dźwiękowe wyłączasz w Ustawieniach. Delikatne dźwięki menu (przyciski, karty, drzwi, odbieranie nagród, Garderoba, zakupy) podlegają temu samemu przełącznikowi.",
+priv_h:"Prywatność i kontakt", priv_h3:"Prywatność", priv_link:"Polityka prywatności (po angielsku)", del_link:"Usunięcie danych (po angielsku)",
+contact_h:"Kontakt", contact_p:"Pytania o grę i prywatność:",
+foot_nocookie:"Ta strona nie używa plików cookie ani analityki.",
+foot_tm:"Google Play i logo Google Play są znakami towarowymi firmy Google LLC." }
+};
+
+var LEGAL = "https://kamzik911.github.io/juicelings-legal/";
+var LINKS = {
+  cs:{privacy:LEGAL+"cs.html", "delete":LEGAL+"delete-data-cs.html"},
+  en:{privacy:LEGAL, "delete":LEGAL+"delete-data.html"},
+  pl:{privacy:LEGAL, "delete":LEGAL+"delete-data.html"}
+};
+
+function all(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); }
+
+// Remember the Czech originals so switching back works.
+all("[data-i18n]").forEach(function(e){ T.cs[e.getAttribute("data-i18n")] = e.textContent; });
+all("[data-i18n-alt]").forEach(function(e){ T.cs[e.getAttribute("data-i18n-alt")] = e.alt; });
+all("[data-i18n-label]").forEach(function(e){ T.cs[e.getAttribute("data-i18n-label")] = e.getAttribute("aria-label"); });
+all("[data-i18n-ph]").forEach(function(e){ T.cs[e.getAttribute("data-i18n-ph")] = e.getAttribute("placeholder"); });
+
+var curLang = "cs";
+function apply(lang){
+  var d = T[lang];
+  curLang = lang;
+  function s(k){ if(d[k]===undefined){ console.warn("missing "+lang+" "+k); return T.cs[k]; } return d[k]; }
+  document.documentElement.lang = lang;
+  document.title = s("title");
+  document.querySelector('meta[name="description"]').content = s("desc");
+  all("[data-i18n]").forEach(function(e){ e.textContent = s(e.getAttribute("data-i18n")); });
+  all("[data-i18n-alt]").forEach(function(e){ e.alt = s(e.getAttribute("data-i18n-alt")); });
+  all("[data-i18n-label]").forEach(function(e){ e.setAttribute("aria-label", s(e.getAttribute("data-i18n-label"))); });
+  all("[data-i18n-ph]").forEach(function(e){ e.setAttribute("placeholder", s(e.getAttribute("data-i18n-ph"))); });
+  all("img[data-shot]").forEach(function(e){ e.src = "img/" + e.getAttribute("data-shot") + (lang === "cs" ? "" : "-en") + ".webp"; });
+  all("img.gplay").forEach(function(e){ e.src = "https://play.google.com/intl/en_us/badges/static/images/badges/"+lang+"_badge_web_generic.png"; e.alt = s("badge"); });
+  all("[data-href]").forEach(function(e){ e.href = LINKS[lang][e.getAttribute("data-href")]; });
+  all(".langs button").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-lang")===lang ? "true" : "false"); });
+  botLang();
+}
+
+// ---- FAQ bot: no AI, no network except loading faq-data.js from this site. Keyword search over a generated file. ----
+// Texts are only ever put into the page with textContent (never HTML).
+var bot = { data:null, loading:false, failed:false, queue:[], view:"menu", topic:null, entry:null, query:"", opener:null, ix:{}, timer:0 };
+var STOP = {};
+(function(o){ Object.keys(o).forEach(function(l){ STOP[l] = {}; o[l].split(" ").forEach(function(w){ STOP[l][w] = 1; }); }); })({
+  cs:"a aby ale ani by co do jak je jen jsem jsou k kde kdy ke ma mam me mi muzu na o pak pro proc se si s ta to ty u v ve z za ze",
+  en:"a an the is are to of in on do does how what where when why can i my me it for and or you your with be",
+  pl:"i w na z do co jak gdzie kiedy czy jest sa sie to o mam moge dla po ze a" });
+
+function norm(x){ return String(x).toLowerCase().replace(/\u0142/g, "l").normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+function tokens(x){ return norm(x).split(/[^a-z0-9]+/).filter(function(t){ return t.length > 1; }); }
+// Light stemming for Czech/Polish/English inflections: drop up to two trailing vowels, keep the first 4 letters.
+function stem(w){ if(w.length <= 3) return w; var x = w.replace(/[aeiouy]{1,2}$/, ""); if(x.length < 3) x = w; return x.length > 4 ? x.slice(0, 4) : x; }
+
+function buildIndex(lang){
+  var L = bot.data[lang], tt = {}, df = {}, syn = {};
+  L.topics.forEach(function(t){ tt[t.id] = t.t; });
+  var items = L.entries.map(function(e){
+    function mk(s){ var a = tokens(s); return { raw:a, st:a.map(stem) }; }
+    var it = { e:e, topic:tt[e.p] || "", f:{ t:mk(e.t), k:mk(e.k || ""), p:mk(tt[e.p] || ""), x:mk(e.x) } }, seen = {};
+    ["t", "k", "p", "x"].forEach(function(k){ it.f[k].st.forEach(function(s){ seen[s] = 1; }); });
+    for(var s in seen) df[s] = (df[s] || 0) + 1;
+    return it;
+  });
+  (L.syn || []).forEach(function(g){
+    var st = g.map(function(w){ return stem(norm(w)); });
+    st.forEach(function(s){ (syn[s] = syn[s] || []).push(st); });
+  });
+  return { items:items, df:df, syn:syn, n:items.length, topics:L.topics, tt:tt };
+}
+function index(lang){ return bot.ix[lang] || (bot.ix[lang] = buildIndex(lang)); }
+
+var FW = { t:6, k:5, p:2, x:2 };
+function fieldScore(it, qs, qraw, ix, mult){
+  var best = 0, idf = 1 + Math.log(ix.n / Math.max(1, ix.df[qs] || 3));
+  for(var f in FW){
+    var fl = it.f[f];
+    for(var i = 0; i < fl.st.length; i++){
+      var hit = fl.st[i] === qs ? 1 : (qraw.length < 4 && fl.raw[i].indexOf(qraw) === 0 ? 0.7 : 0);
+      if(hit && FW[f] * hit > best) best = FW[f] * hit;
+    }
+  }
+  return best * idf * mult;
+}
+function search(lang, q){
+  var ix = index(lang), stop = STOP[lang] || {};
+  var qt = tokens(q).filter(function(t){ return !stop[t]; });
+  if(!qt.length) return [];
+  var scored = [];
+  ix.items.forEach(function(it, pos){
+    var total = 0, matched = 0;
+    qt.forEach(function(w){
+      var qs = stem(w), best = fieldScore(it, qs, w, ix, 1);
+      (ix.syn[qs] || []).forEach(function(g){ g.forEach(function(s){ if(s !== qs){ var v = fieldScore(it, s, s, ix, 0.6); if(v > best) best = v; } }); });
+      if(best > 0){ matched++; total += best; }
+    });
+    if(matched) scored.push({ it:it, s:total * (matched === qt.length ? 1.5 : 1), pos:pos });
+  });
+  scored.sort(function(a, b){ return b.s - a.s || a.pos - b.pos; });
+  if(!scored.length) return [];
+  var top = scored[0].s;
+  return scored.filter(function(r){ return r.s >= top * 0.45; }).slice(0, 3).map(function(r){ return r.it; });
+}
+
+var panel = document.getElementById("bot"), out = document.getElementById("bot-out"), status = document.getElementById("bot-status"),
+    backBtn = document.getElementById("bot-back"), input = document.getElementById("bot-q"), title = document.getElementById("bot-h");
+
+function tr(k){ var d = T[curLang]; return d[k] !== undefined ? d[k] : T.cs[k]; }
+function mk(tag, cls, text){ var n = document.createElement(tag); if(cls) n.className = cls; if(text != null) n.textContent = text; return n; }
+var EMAIL = /([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})/;
+function putText(parent, text){
+  text.split(EMAIL).forEach(function(part, i){
+    if(i % 2){ var a = document.createElement("a"); a.href = "mailto:" + part; a.textContent = part; parent.appendChild(a); }
+    else if(part) parent.appendChild(document.createTextNode(part));
+  });
+}
+function supportMail(){ var a = document.querySelector('a[href^="mailto:"]'); return a ? a.textContent : ""; }
+
+function card(e, tag){
+  var c = mk("article", "botcard"), h = mk("h3", null, e.t);
+  h.tabIndex = -1;
+  c.appendChild(h);
+  if(tag) c.appendChild(mk("p", "bot-tag", tag));
+  var p = mk("p", "bot-text"); putText(p, e.x); c.appendChild(p);
+  return c;
+}
+function fallbackCard(){
+  var c = mk("article", "botcard"), h = mk("h3", null, tr("bot_fb_h")); h.tabIndex = -1; c.appendChild(h);
+  var p = mk("p", "bot-text"); p.appendChild(document.createTextNode(tr("bot_fb_p") + " "));
+  var m = supportMail(); if(m){ var a = document.createElement("a"); a.href = "mailto:" + m; a.textContent = m; p.appendChild(a); p.appendChild(document.createTextNode(".")); }
+  c.appendChild(p);
+  return c;
+}
+function say(t){ status.textContent = t; }
+function clear(){ out.textContent = ""; }
+
+function showMenu(focus){
+  bot.view = "menu"; bot.topic = bot.entry = null;
+  clear(); backBtn.hidden = true; say("");
+  var h = mk("h3", "bot-sub", tr("bot_topics_h")); h.tabIndex = -1; out.appendChild(h);
+  if(!bot.data){ say(tr(bot.failed ? "bot_fb_h" : "bot_loading")); if(bot.failed) out.appendChild(fallbackCard()); return; }
+  var ul = mk("ul", "bot-topics");
+  index(curLang).topics.forEach(function(t){
+    var li = mk("li"), b = mk("button", "bot-chip", t.t); b.type = "button"; b.setAttribute("data-topic", t.id);
+    b.addEventListener("click", function(){ showTopic(t.id, null, true); });
+    li.appendChild(b); ul.appendChild(li);
+  });
+  out.appendChild(ul);
+  if(focus){ var f = ul.querySelector("button"); if(f) f.focus(); }
+}
+function showTopic(id, entryId, focus){
+  var ix = index(curLang), list = ix.items.filter(function(it){ return it.e.p === id; });
+  if(!list.length){ showMenu(false); return; }
+  bot.view = "topic"; bot.topic = id; bot.entry = entryId;
+  clear(); backBtn.hidden = false; say("");
+  var sel = null;
+  list.forEach(function(it){ if(it.e.i === entryId) sel = it; });
+  var focusEl;
+  if(sel){ var c = card(sel.e, ix.tt[id]); out.appendChild(c); focusEl = c.querySelector("h3"); }
+  else { var h = mk("h3", "bot-sub", ix.tt[id]); h.tabIndex = -1; out.appendChild(h); focusEl = h; }
+  if(sel && list.length > 1){ out.appendChild(mk("h4", "bot-tag", tr("bot_more"))); }
+  var ul = mk("ul", "bot-qs");
+  list.forEach(function(it){
+    if(it === sel) return;
+    var li = mk("li"), b = mk("button", "bot-item", it.e.m || it.e.t); b.type = "button";
+    b.addEventListener("click", function(){ showTopic(id, it.e.i, true); });
+    li.appendChild(b); ul.appendChild(li);
+  });
+  out.appendChild(ul);
+  if(focus && focusEl) focusEl.focus();
+}
+function showSearch(q){
+  bot.view = "search"; bot.query = q;
+  clear(); backBtn.hidden = false;
+  if(!bot.data){ say(tr(bot.failed ? "bot_fb_h" : "bot_loading")); if(bot.failed) out.appendChild(fallbackCard()); return; }
+  var res = search(curLang, q);
+  if(!res.length){ say(tr("bot_none")); out.appendChild(fallbackCard()); return; }
+  say(tr("bot_found").replace("{n}", res.length));
+  res.forEach(function(it){ out.appendChild(card(it.e, it.topic)); });
+}
+function runSearch(){
+  var q = input.value.trim();
+  if(!q){ showMenu(false); return; }
+  showSearch(q);
+}
+
+function loadData(cb){
+  if(window.JELLY_FAQ){ bot.data = window.JELLY_FAQ; cb(); return; }
+  if(bot.failed){ cb(); return; }
+  bot.queue.push(cb);
+  if(bot.loading) return;
+  bot.loading = true;
+  var sc = document.createElement("script");
+  sc.src = "faq-data.js"; sc.charset = "utf-8";
+  sc.onload = function(){ bot.loading = false; bot.data = window.JELLY_FAQ || null; bot.failed = !bot.data; flush(); };
+  sc.onerror = function(){ bot.loading = false; bot.failed = true; flush(); };
+  document.head.appendChild(sc);
+}
+function flush(){ var q = bot.queue; bot.queue = []; q.forEach(function(f){ f(); }); }
+
+function render(focus){
+  if(bot.view === "search" && input.value.trim()) showSearch(input.value.trim());
+  else if(bot.view === "topic" && bot.topic) showTopic(bot.topic, bot.entry, false);
+  else showMenu(focus);
+}
+function openBot(opener){
+  bot.opener = opener || null;
+  panel.hidden = false;
+  all("[data-bot-open]").forEach(function(b){ b.setAttribute("aria-expanded", "true"); });
+  render(false);
+  loadData(function(){ render(false); });
+  title.focus();
+}
+function closeBot(){
+  panel.hidden = true;
+  all("[data-bot-open]").forEach(function(b){ b.setAttribute("aria-expanded", "false"); });
+  if(bot.opener && bot.opener.focus) bot.opener.focus();
+}
+// Called after every language change: rebuild the view in the new language (the index is built per language, lazily).
+function botLang(){ if(!panel.hidden) render(false); }
+
+all("[data-bot-open]").forEach(function(b){
+  b.addEventListener("click", function(){ if(panel.hidden) openBot(b); else closeBot(); });
+});
+document.getElementById("bot-x").addEventListener("click", closeBot);
+panel.addEventListener("keydown", function(ev){ if(ev.key === "Escape"){ ev.preventDefault(); closeBot(); } });
+document.getElementById("bot-form").addEventListener("submit", function(ev){ ev.preventDefault(); clearTimeout(bot.timer); runSearch(); });
+input.addEventListener("input", function(){ clearTimeout(bot.timer); bot.timer = setTimeout(runSearch, 350); });
+backBtn.addEventListener("click", function(){ input.value = ""; showMenu(true); });
+
+// The language is kept only in the address (?lang=en): no cookies, no storage.
+all(".langs button").forEach(function(b){
+  b.addEventListener("click", function(){
+    var lang = b.getAttribute("data-lang");
+    apply(lang);
+    try { history.replaceState(null, "", (lang==="cs" ? location.pathname : "?lang="+lang) + location.hash); } catch(e) {}
+  });
+});
+
+var m = /[?&]lang=(cs|en|pl)(&|$)/.exec(location.search);
+if(m && m[1]!=="cs") apply(m[1]);
+})();
+</script>
+</body>
+</html>
