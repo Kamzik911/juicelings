@@ -41,7 +41,7 @@ nav a:hover{color:var(--text)}
 @media (min-width:900px){ nav{display:flex} .askbtn{margin-left:0} .langs{margin-left:8px} }
 
 .hero{position:relative; overflow:hidden; text-align:center; background:radial-gradient(120% 90% at 50% 0,#6b3585 0,#2c1856 45%,var(--bg) 100%); padding:0 0 56px}
-.hero .shot{width:100%; max-width:1080px; margin:0 auto; background:#000}
+.hero .shot{width:100%; max-width:1080px; margin:0 auto}
 .hero h1{font-size:clamp(28px,6.5vw,52px); line-height:1.15; margin:22px 0 8px}
 .hero p.lead{font-size:clamp(18px,3.4vw,23px); margin:0 auto 6px; max-width:34em}
 .hero .wrap{position:relative; z-index:2}
@@ -190,7 +190,7 @@ footer{margin-top:48px; border-top:1px solid #35295f; padding:26px 0 40px; font-
 
 <main id="top">
 <div class="hero">
-  <div class="shot"><img src="img/hero.webp" width="1600" height="547" data-i18n-alt="alt_hero" alt="Úvodní obrazovka hry: logo Juicelings a dvě trojice ovocných jelly proti sobě"></div>
+  <div class="shot"><img src="img/hero.webp" width="1600" height="547" data-i18n-alt="alt_hero" alt="Logo Juicelings: Fruit Battles a dvě trojice ovocných jelly na trávníku před velkými stromy"></div>
   <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="wrap">
     <h1>Juicelings: Fruit Battles</h1>
@@ -245,7 +245,7 @@ footer{margin-top:48px; border-top:1px solid #35295f; padding:26px 0 40px; font-
       <article class="card c-pink">
         <h3 data-i18n="fight_h">Souboj tři na tři</h3>
         <p data-i18n="fight_p1">V každém kole vybereš jelly, její tah a cíl. Útok je zdarma, speciál potřebuje plný ukazatel nabití. O tom, kdo udeří první, rozhoduje, jaké tahy se v kole střetnou.</p>
-        <p data-i18n="fight_p2">Jelly, která hrála v minulém kole, teď odpočívá. Záleží i na tom, kdo stojí vpředu a kdo v zadní řadě. V aréně postupuješ po nekonečném žebříčku levelů.</p>
+        <p data-i18n="fight_p2">V souboji se jelly střídají: která hrála v jednom kole, další kolo vynechá; poslední, která v týmu zůstane, hraje každé kolo. Po souboji můžeš zraněnou jelly vyléčit lektvarem a hrát s ní hned znovu. Záleží i na tom, kdo stojí vpředu a kdo v zadní řadě. V aréně postupuješ po nekonečném žebříčku levelů.</p>
         <figure><img src="img/tym.webp" data-shot="tym" width="1200" height="555" loading="lazy" data-i18n-alt="alt_team" alt="Výběr týmu před soubojem: tři místa pro tvé jelly a tým soupeře"></figure>
       </article>
 
@@ -277,7 +277,7 @@ footer{margin-top:48px; border-top:1px solid #35295f; padding:26px 0 40px; font-
       <article class="card c-violet">
         <h3>Jellearch</h3>
         <p data-i18n="arch_p1">Měsíční stezka karet. Výhry v aréně (nově zdolané levely), nad bossy a další herní úspěchy ti dávají body, které plní karty. Úkol na kartě přidá body navíc.</p>
-        <p data-i18n="arch_p2">Odměny si vyzvedneš: jellymass, lektvary i novou jelly. Každá desátá karta je Milník s lepší odměnou. Placené Premium na daný měsíc přidá bonusové odměny: velké lektvary, místa ve stáji a doplněk měsíce. Žádná z nich není jelly.</p>
+        <p data-i18n="arch_p2">Odměny si vyzvedneš: jellymass, lektvary i novou jelly. Každá desátá karta je Milník s lepší odměnou. Placené Premium na daný měsíc přidá bonusové odměny: velké lektvary, místa ve stáji a doplněk měsíce.</p>
       </article>
 
       <article class="card c-green">
@@ -370,7 +370,7 @@ footer{margin-top:48px; border-top:1px solid #35295f; padding:26px 0 40px; font-
     <div class="card c-yellow" style="margin-top:16px">
       <h3 data-i18n="shop_h">Co se dá koupit</h3>
       <p data-i18n="shop_p1">Nákupy jsou dobrovolné a platí se přes Google Play. Obchod nabízí velké lektvary a jejich 30denní zásoby, XP boosty, násobiče jellymass, další místa ve stáji a balíčky z nich. Během akcí i vzácné doplňky. Doplňky mění vzhled a dávají skleničku džusu navíc (viz Doplňky výše).</p>
-      <p data-i18n="shop_p2">Na záložce Jellearch se prodává Premium: na daný měsíc přidá k Jellearchu bonusové odměny (velké lektvary, místa ve stáji a doplněk měsíce). Žádná z nich není jelly.</p>
+      <p data-i18n="shop_p2">Na záložce Jellearch se prodává Premium: na daný měsíc přidá k Jellearchu bonusové odměny (velké lektvary, místa ve stáji a doplněk měsíce).</p>
       <p data-i18n="shop_p3">Nákupy umí tvůj postup urychlit. Léčivé lektvary, boosty i násobiče se dají získat také hraním.</p>
     </div>
   </div>
@@ -467,7 +467,7 @@ bot_search_l:"Search the texts", bot_ph:"e.g. wardrobe, steps, aura", bot_go:"Se
 bot_found:"Answers found: {n}", bot_none:"Nothing found.", bot_fb_h:"No answer found",
 bot_fb_p:"Try another word or pick a topic. In the game, help is under the letter “i” (Info). You can also write to", bot_more:"More in this topic", bot_loading:"Loading…",
 skip:"Skip to content", nav_game:"The game", nav_how:"How to play", nav_why:"Why play", nav_media:"In action", nav_faq:"FAQ",
-alt_hero:"The game's start screen: the Juicelings logo and two teams of three fruit jellies facing each other",
+alt_hero:"The Juicelings: Fruit Battles logo and two teams of three fruit jellies on a lawn in front of big trees",
 hero_lead:"Fruit Battles: collect fruity jellies and lead them into turn-based three-on-three fights.",
 pill_landscape:"Played in landscape", pill_noads:"No ads", pill_iap:"Optional purchases",
 game_h:"What is Juicelings",
@@ -479,7 +479,7 @@ cat1:"Pome", cat2:"Stone", cat3:"Berry", cat4:"Citrus", cat5:"Cluster", cat6:"Nu
 how_h:"How to play",
 fight_h:"Three-on-three fights",
 fight_p1:"Each round you pick a jelly, its move and a target. The attack is free; the special needs a full charge meter. Which moves meet in a round decides who strikes first.",
-fight_p2:"A jelly that acted last round rests now. It also matters who stands in front and who in the back row. In the arena you climb an endless ladder of levels.",
+fight_p2:"Jellies take turns in a fight: one that acted in a round sits out the next; the last one left on a team plays every round. After the fight you can heal a hurt jelly with a potion and play it again right away. It also matters who stands in front and who in the back row. In the arena you climb an endless ladder of levels.",
 alt_team:"Picking a team before a fight: three places for your jellies and the enemy team",
 collect_h:"Collecting fruit jellies",
 collect_p1:"After you beat a boss, a new jelly may want to join – take it or leave it. More come from seeds in the Garden, from some quests and from day 7 of the Jelly chain.",
@@ -495,7 +495,7 @@ quest_h:"Quests",
 quest_p1:"Three new daily quests arrive every midnight. A finished quest you forget to claim is paid out the next day.",
 quest_p2:"Plus weekly goals, the Jelly chain and one-off Milestones. The game shows you every reward right where you get it.",
 arch_p1:"A monthly trail of cards. Arena wins (levels beaten for the first time), boss wins and other achievements earn points that fill the cards. A card's task adds extra points.",
-arch_p2:"You claim the rewards: jellymass, potions and a new jelly. Every tenth card is a Milestone with a better reward. The paid Premium adds bonus rewards for that month: large potions, stable places and the accessory of the month. None of them is a jelly.",
+arch_p2:"You claim the rewards: jellymass, potions and a new jelly. Every tenth card is a Milestone with a better reward. The paid Premium adds bonus rewards for that month: large potions, stable places and the accessory of the month.",
 alt_arch:"The Jellearch trail with cards, points and tasks (Czech game interface)",
 garden_h:"Garden and juice",
 garden_p1:"A seed grows when you pour juice on it or when you walk – never by itself. Pick it when it is ripe and choose a jelly.",
@@ -532,7 +532,7 @@ b5_h:"Scout the boss first", b5_p:"A boss's traits and helpers are shown in adva
 b6_h:"Made in Czechia", b6_p:"Published by Jan Křížek; play it in Czech, English or Polish.",
 shop_h:"What you can buy",
 shop_p1:"Purchases are optional and paid through Google Play. The shop offers large potions and 30-day supplies of them, XP boosts, jellymass multipliers, extra stable places and bundles of these. During events also rare accessories. Accessories change the look and bring an extra glass of juice (see Accessories above).",
-shop_p2:"The Jellearch tab sells Premium, which adds bonus rewards to the Jellearch for that month (large potions, stable places and the accessory of the month). None of them is a jelly.",
+shop_p2:"The Jellearch tab sells Premium, which adds bonus rewards to the Jellearch for that month (large potions, stable places and the accessory of the month).",
 shop_p3:"Purchases can speed up your progress. Healing potions, boosts and multipliers can also be earned by playing.",
 media_h:"The game in action", media_p:"Real footage from the game, shown with the Czech interface. Some shots show the Christmas decorations of the arena.",
 alt_a1:"Animation: a strawberry attacks the enemy with a stream of juice", cap_a1:"The strawberry's attack.",
@@ -561,7 +561,7 @@ bot_search_l:"Szukaj w tekstach", bot_ph:"np. garderoba, kroki, aura", bot_go:"S
 bot_found:"Znalezione odpowiedzi: {n}", bot_none:"Nic nie znaleziono.", bot_fb_h:"Nie znaleziono odpowiedzi",
 bot_fb_p:"Spróbuj innego słowa albo wybierz temat. W grze pomoc znajdziesz pod literą „i” (Info). Możesz też napisać na", bot_more:"Więcej w tym temacie", bot_loading:"Wczytuję…",
 skip:"Przejdź do treści", nav_game:"O grze", nav_how:"Jak grać", nav_why:"Zalety", nav_media:"Z gry", nav_faq:"Pytania",
-alt_hero:"Ekran startowy gry: logo Juicelings i dwie trójki owocowych jelly naprzeciw siebie",
+alt_hero:"Logo Juicelings: Fruit Battles i dwie trójki owocowych jelly na trawniku przed wielkimi drzewami",
 hero_lead:"Owocowe walki: zbieraj owocowe jelly i prowadź je do turowych starć trzech na trzech.",
 pill_landscape:"Gra w poziomie", pill_noads:"Bez reklam", pill_iap:"Opcjonalne zakupy",
 game_h:"Czym jest Juicelings",
@@ -573,7 +573,7 @@ cat1:"Ziarnkowe", cat2:"Pestkowce", cat3:"Jagodowe", cat4:"Cytrusy", cat5:"Grona
 how_h:"Jak grać",
 fight_h:"Walka trzech na trzech",
 fight_p1:"W każdej rundzie wybierasz jelly, jego ruch i cel. Atak jest darmowy, specjał wymaga pełnego miernika ładunku. O tym, kto uderzy pierwszy, decyduje to, jakie ruchy spotkają się w rundzie.",
-fight_p2:"Jelly, które działało w poprzedniej rundzie, teraz odpoczywa. Liczy się też, kto stoi z przodu, a kto w tylnym rzędzie. Na arenie wspinasz się po niekończącej się drabince poziomów.",
+fight_p2:"W walce jelly grają na zmianę: to, które działało w jednej rundzie, następną opuszcza; ostatnie, które zostało w drużynie, działa w każdej rundzie. Po walce możesz wyleczyć ranne jelly eliksirem i od razu znowu nim zagrać. Liczy się też, kto stoi z przodu, a kto w tylnym rzędzie. Na arenie wspinasz się po niekończącej się drabince poziomów.",
 alt_team:"Wybór drużyny przed walką: trzy miejsca na twoje jelly i drużyna przeciwnika",
 collect_h:"Zbieranie owocowych jelly",
 collect_p1:"Po wygranej z bossem nowe jelly może chcieć dołączyć – weź je albo zostaw. Kolejne dają nasionka w Ogrodzie, niektóre zadania i 7. dzień Łańcucha.",
@@ -589,7 +589,7 @@ quest_h:"Zadania",
 quest_p1:"Każdego dnia o północy pojawiają się trzy nowe zadania dzienne. Wykonane zadanie, którego nie odbierzesz, zostanie wypłacone następnego dnia.",
 quest_p2:"Do tego cele tygodniowe, Łańcuch i jednorazowe Cele. Gra pokazuje każdą nagrodę tam, gdzie ją dostajesz.",
 arch_p1:"Miesięczna ścieżka kart. Wygrane na arenie (poziomy pokonane po raz pierwszy), z bossami i inne osiągnięcia dają punkty, które napełniają karty. Zadanie na karcie dodaje punkty bonusowe.",
-arch_p2:"Nagrody odbierasz sam: jellymass, eliksiry i nowe jelly. Co dziesiąta karta to Kamień milowy z lepszą nagrodą. Płatne Premium dodaje na dany miesiąc nagrody bonusowe: duże eliksiry, miejsca w stajni i dodatek miesiąca. Żadna z nich nie jest jelly.",
+arch_p2:"Nagrody odbierasz sam: jellymass, eliksiry i nowe jelly. Co dziesiąta karta to Kamień milowy z lepszą nagrodą. Płatne Premium dodaje na dany miesiąc nagrody bonusowe: duże eliksiry, miejsca w stajni i dodatek miesiąca.",
 alt_arch:"Ścieżka Jellearch z kartami, punktami i zadaniami (czeski interfejs gry)",
 garden_h:"Ogród i sok",
 garden_p1:"Nasionko rośnie, gdy podlewasz je sokiem albo gdy chodzisz – samo nie rośnie. Dojrzałe zrywasz i wybierasz jelly.",
@@ -626,7 +626,7 @@ b5_h:"Najpierw poznaj bossa", b5_p:"Cechy bossa i jego pomocników widzisz z gó
 b6_h:"Czeska gra", b6_p:"Wydaje ją Jan Křížek; zagrasz po czesku, angielsku lub polsku.",
 shop_h:"Co można kupić",
 shop_p1:"Zakupy są dobrowolne i płatne przez Google Play. Sklep oferuje duże eliksiry i ich 30-dniowe zapasy, boosty XP, mnożniki jellymass, dodatkowe miejsca w stajni i pakiety z nich. Podczas wydarzeń także rzadkie dodatki. Dodatki zmieniają wygląd i dają dodatkową szklankę soku (zob. Dodatki wyżej).",
-shop_p2:"Na karcie Jellearch sprzedawane jest Premium, które na dany miesiąc dodaje do Jellearch nagrody bonusowe (duże eliksiry, miejsca w stajni i dodatek miesiąca). Żadna z nich nie jest jelly.",
+shop_p2:"Na karcie Jellearch sprzedawane jest Premium, które na dany miesiąc dodaje do Jellearch nagrody bonusowe (duże eliksiry, miejsca w stajni i dodatek miesiąca).",
 shop_p3:"Zakupy mogą przyspieszyć twoje postępy. Eliksiry, boosty i mnożniki można też zdobyć, grając.",
 media_h:"Z gry", media_p:"Prawdziwe ujęcia z gry z czeskim interfejsem. Na niektórych widać świąteczną dekorację areny.",
 alt_a1:"Animacja: truskawka atakuje przeciwnika strumieniem soku", cap_a1:"Atak truskawki.",
