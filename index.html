@@ -81,6 +81,11 @@ figcaption{font-size:14px; color:var(--muted); margin-top:6px}
 .acc{list-style:none; padding:0; margin:14px 0 0; display:grid; gap:10px; grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
 .acc li{background:linear-gradient(#352a62,#241c46); border:2px solid var(--line); border-radius:18px; padding:10px 6px; text-align:center; font-size:14px; line-height:1.3; font-weight:700; min-width:0}
 .acc img{width:100%; max-width:96px; margin:0 auto 4px}
+.soon-list{list-style:none; padding:0; margin:0 0 18px; display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.soon-list li{text-align:center}
+.soon-list img{width:100%; max-width:170px; height:auto; margin:0 auto}
+.soon-special{font-weight:800; color:var(--yellow)}
+#chystame .cta{margin:0}
 .howto{margin-top:16px} .news ol{margin:6px 0 10px; padding-left:1.4em} .news ul{margin:6px 0 0; padding-left:1.2em} .news li{margin:0 0 8px}
 .benefits{list-style:none; padding:0; margin:0}
 .benefits .card h3{display:flex; gap:10px; align-items:center}
@@ -173,6 +178,7 @@ footer{margin-top:48px; border-top:1px solid #35295f; padding:26px 0 40px; font-
   <div class="wrap">
     <a class="brand" href="#top"><img src="img/icon-192.png" alt="" width="40" height="40"><span>Juicelings</span></a>
     <nav>
+      <a href="#chystame" data-i18n="nav_soon">Chystáme</a>
       <a href="#hra" data-i18n="nav_game">O hře</a>
       <a href="#jak" data-i18n="nav_how">Jak se hraje</a>
       <a href="#novinky" data-i18n="nav_news">Novinky</a>
@@ -208,6 +214,17 @@ footer{margin-top:48px; border-top:1px solid #35295f; padding:26px 0 40px; font-
   </div>
   <div class="juice" aria-hidden="true"></div>
 </div>
+
+<section id="chystame">
+  <div class="wrap">
+    <h2 data-i18n="soon_h">Chystáme</h2>
+    <p data-i18n="soon_p">V příští aktualizaci se můžeš těšit na nové postavy.</p>
+    <ul class="soon-list" id="soon-list"></ul>
+    <div class="cta">
+      <a class="betabtn" href="https://play.google.com/store/apps/details?id=com.juicelings.game" target="_blank" rel="noopener" data-i18n="beta_btn">Vyzkoušej v otevřeném testu na Google Play</a>
+    </div>
+  </div>
+</section>
 
 <section id="hra">
   <div class="wrap">
@@ -466,7 +483,7 @@ bot_h:"Ask", bot_note:"Searches ready-made texts of the game and this site right
 bot_search_l:"Search the texts", bot_ph:"e.g. wardrobe, steps, aura", bot_go:"Search", bot_back:"← Back to topics", bot_close:"Close",
 bot_found:"Answers found: {n}", bot_none:"Nothing found.", bot_fb_h:"No answer found",
 bot_fb_p:"Try another word or pick a topic. In the game, help is under the letter “i” (Info). You can also write to", bot_more:"More in this topic", bot_loading:"Loading…",
-skip:"Skip to content", nav_game:"The game", nav_how:"How to play", nav_why:"Why play", nav_media:"In action", nav_faq:"FAQ",
+skip:"Skip to content", nav_soon:"Coming soon", soon_h:"Coming soon", soon_p:"New characters are coming in the next update.", nav_game:"The game", nav_how:"How to play", nav_why:"Why play", nav_media:"In action", nav_faq:"FAQ",
 alt_hero:"The Juicelings: Fruit Battles logo and two teams of three fruit jellies on a lawn in front of big trees",
 hero_lead:"Fruit Battles: collect fruity jellies and lead them into turn-based three-on-three fights.",
 pill_landscape:"Played in landscape", pill_noads:"No ads", pill_iap:"Optional purchases",
@@ -554,7 +571,7 @@ priv_h:"Privacy and contact", priv_h3:"Privacy", priv_link:"Privacy policy", del
 contact_h:"Contact", contact_p:"Questions about the game or privacy:",
 foot_nocookie:"This page uses no cookies and no analytics.",
 foot_tm:"Google Play and the Google Play logo are trademarks of Google LLC." },
-pl:{ title:"Juicelings: Fruit Battles – owocowe walki na Androida", desc:"Zbieraj owocowe jelly i prowadź je do turowych walk trzech na trzech. Bez reklam. Na Androida, 16+.", badge:"Pobierz z Google Play",
+pl:{ nav_soon:"Wkrótce", soon_h:"Wkrótce", soon_p:"W następnej aktualizacji pojawią się nowe postacie.", title:"Juicelings: Fruit Battles – owocowe walki na Androida", desc:"Zbieraj owocowe jelly i prowadź je do turowych walk trzech na trzech. Bez reklam. Na Androida, 16+.", badge:"Pobierz z Google Play",
 ask_btn:"Zapytaj", ask_p:"Nie znalazłeś odpowiedzi? Spróbuj wyszukać w tekstach gry i strony.",
 bot_h:"Zapytaj", bot_note:"Przeszukuje gotowe teksty gry i strony w twojej przeglądarce i nic nie jest nigdzie wysyłane. To proste wyszukiwanie, a nie sztuczna inteligencja.",
 bot_search_l:"Szukaj w tekstach", bot_ph:"np. garderoba, kroki, aura", bot_go:"Szukaj", bot_back:"← Wróć do tematów", bot_close:"Zamknij",
@@ -659,6 +676,39 @@ var LINKS = {
 
 function all(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); }
 
+// ---- "Chystáme": the ONLY list of announced things. One entry = one card; image img/soon-<id>.webp.
+// After release: move the entry's text into the news section and delete it here (see Web/HOSTING.md).
+// No dates, no version numbers, no odds or strength. An empty list hides the section.
+var SOON = [
+  { id:"mandarin", special:"Tangy mist",
+    cs:["Mandarinka","Malá, kulatá a zářivě oranžová nová parťačka do týmu."],
+    en:["Mandarin","A small, round, bright orange new teammate."],
+    pl:["Mandarynka","Mała, okrągła i jaskrawo pomarańczowa nowa koleżanka w drużynie."] },
+  { id:"mango", special:"Nectar bubble",
+    cs:["Mango","Zlatavé mango, které se rádo postaví před svůj tým."],
+    en:["Mango","A golden mango that likes to stand up for its team."],
+    pl:["Mango","Złociste mango, które chętnie staje w obronie swojej drużyny."] },
+  { id:"honeydew", special:"Honey splash",
+    cs:["Meloun medový","Světle zelený meloun, který se vrhá rovnou do útoku."],
+    en:["Honeydew","A pale green melon that jumps straight into the attack."],
+    pl:["Melon miodowy","Jasnozielony melon, który rusza prosto do ataku."] }
+];
+var SOON_SPECIAL = { cs:"Speciál: ", en:"Special: ", pl:"Specjał: " };
+function soonRender(lang){
+  var ul = document.getElementById("soon-list");
+  ul.textContent = "";
+  SOON.forEach(function(x){
+    function el(tag, text, cls){ var e = document.createElement(tag); if(text) e.textContent = text; if(cls) e.className = cls; li.appendChild(e); return e; }
+    var li = document.createElement("li"); li.className = "card";
+    var img = el("img"); img.src = "img/soon-" + x.id + ".webp"; img.width = 480; img.height = 632; img.alt = x[lang][0];
+    el("h3", x[lang][0]); el("p", x[lang][1]); el("p", SOON_SPECIAL[lang] + x.special, "soon-special");
+    ul.appendChild(li);
+  });
+  document.getElementById("chystame").hidden = !SOON.length;
+  all('a[href="#chystame"]').forEach(function(a){ a.hidden = !SOON.length; });
+}
+soonRender("cs");
+
 // Remember the Czech originals so switching back works.
 all("[data-i18n]").forEach(function(e){ T.cs[e.getAttribute("data-i18n")] = e.textContent; });
 all("[data-i18n-alt]").forEach(function(e){ T.cs[e.getAttribute("data-i18n-alt")] = e.alt; });
@@ -681,6 +731,7 @@ function apply(lang){
   all("img.gplay").forEach(function(e){ e.src = "https://play.google.com/intl/en_us/badges/static/images/badges/"+lang+"_badge_web_generic.png"; e.alt = s("badge"); });
   all("[data-href]").forEach(function(e){ e.href = LINKS[lang][e.getAttribute("data-href")]; });
   all(".langs button").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-lang")===lang ? "true" : "false"); });
+  soonRender(lang);
   botLang();
 }
 
