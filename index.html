@@ -27,9 +27,20 @@ header{position:sticky; top:0; z-index:5; background:rgba(16,10,34,.94); border-
 header .wrap{display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; padding-top:8px; padding-bottom:8px}
 .brand{display:flex; align-items:center; gap:10px; color:var(--text); text-decoration:none; font-weight:800}
 .brand img{width:40px; height:40px; border-radius:11px}
-nav{display:none; gap:14px; margin-left:auto; font-size:15px}
-nav a{color:var(--muted); text-decoration:none}
+/* One list of pages (<nav>) for every screen. Without JavaScript it is simply visible; with it, it opens from the Menu button. */
+nav{display:flex; flex-wrap:wrap; gap:4px; width:100%; order:9; font-size:16px}
+nav a{display:flex; align-items:center; min-height:48px; padding:4px 16px; border:2px solid transparent; border-radius:999px; color:var(--muted); text-decoration:none; line-height:1.2}
 nav a:hover{color:var(--text)}
+nav a[aria-current="page"]{color:#fff; font-weight:800; border-color:var(--yellow); background:var(--card)}
+.menubtn{display:none; align-items:center; gap:8px; min-height:44px; padding:0 14px; border:2px solid var(--line); border-radius:999px; background:var(--card); color:var(--text); font-family:inherit; font-weight:800; font-size:14px; line-height:1; cursor:pointer}
+.menubtn i{display:block; width:16px; height:12px; border-top:2px solid; border-bottom:2px solid; position:relative}
+.menubtn i::after{content:""; position:absolute; left:0; right:0; top:3px; border-top:2px solid}
+.menubtn[aria-expanded="true"]{border-color:var(--yellow)}
+.navask{display:none}
+html.paged .menubtn{display:inline-flex}
+html.paged nav{display:none; position:absolute; top:100%; right:0; width:320px; max-width:100%; flex-direction:column; flex-wrap:nowrap; order:0; padding:8px; background:#100a22; border:1px solid #35295f; border-radius:0 0 18px 18px; box-shadow:0 14px 30px rgba(0,0,0,.55); max-height:calc(100vh - var(--hh,60px)); overflow:auto}
+html.paged nav.open{display:flex}
+@media (min-width:1100px){ html.paged nav{right:calc((100% - 1080px) / 2 + 18px)} }
 .langs{display:flex; gap:6px}
 .askbtn{margin-left:auto; min-height:38px; padding:0 16px; border:2px solid #ffe08a; border-radius:999px; background:linear-gradient(#ffd75e,#f2a91c); color:#2a1a00; font-family:inherit; font-weight:800; font-size:14px; line-height:1; cursor:pointer}
 .askbtn:hover{filter:brightness(1.06)}
@@ -38,7 +49,30 @@ nav a:hover{color:var(--text)}
 .betanote{margin:6px 0 0; font-size:14px; opacity:.9}
 .langs button{min-width:44px; min-height:38px; border:2px solid var(--line); border-radius:999px; background:var(--card); color:var(--text); font:700 14px/1 inherit; cursor:pointer}
 .langs button[aria-pressed="true"]{background:linear-gradient(#7d9bf0,#3f5fc0); border-color:#b8c8ff}
-@media (min-width:900px){ nav{display:flex} .askbtn{margin-left:0} .langs{margin-left:8px} }
+@media (max-width:559px){
+  header .wrap{gap:6px; padding:6px 8px}
+  .brand span{display:none}
+  header .wrap>.askbtn{display:none}
+  .langs{margin-left:auto; gap:4px}
+  .langs button{min-height:44px}
+  html.paged nav{width:100%}
+  html.paged .navask{display:block; flex:0 0 auto; margin:6px 0 0; min-height:48px}
+}
+@media (max-width:1099px){ .askbtn,.langs button{min-height:44px} }
+/* Pages: the script adds .paged and marks what belongs to the current page. Without JavaScript everything is visible. */
+html.paged main > [data-page]:not(.on){display:none}
+html.paged{scroll-behavior:auto}
+html.paged section{padding-top:28px}
+html.paged #chystame .cta{display:none}
+section,.howto{scroll-margin-top:var(--hh,60px)}
+h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
+
+.soon-mini{display:flex; flex-wrap:wrap; justify-content:center; gap:10px 22px; list-style:none; padding:0; margin:0}
+.soon-mini li{width:88px; text-align:center; font-size:14px; font-weight:700; line-height:1.3}
+.soon-mini img{width:100%; height:auto}
+.soon-more{text-align:center; margin:8px 0 0}
+.soon-more a{display:inline-block; padding:10px 14px; font-weight:800}
+details.older{margin-top:10px} details.older summary{min-height:44px; padding:10px 0; font-weight:800; cursor:pointer}
 
 .hero{position:relative; overflow:hidden; text-align:center; background:radial-gradient(120% 90% at 50% 0,#6b3585 0,#2c1856 45%,var(--bg) 100%); padding:0 0 56px}
 .hero .shot{width:100%; max-width:1080px; margin:0 auto}
@@ -53,7 +87,7 @@ nav a:hover{color:var(--text)}
 .pills{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; list-style:none; padding:0; margin:8px 0 0}
 .pills li{border:2px solid var(--line); background:rgba(42,34,80,.85); border-radius:999px; padding:4px 14px; font-size:14px; font-weight:700}
 
-section{padding:52px 0 8px; scroll-margin-top:60px}
+section{padding:52px 0 8px}
 h2{font-size:clamp(24px,5vw,34px); line-height:1.2; margin:0 0 14px}
 h2::after{content:""; display:block; width:96px; height:8px; margin-top:10px; border-radius:8px; background:linear-gradient(90deg,var(--green),var(--yellow),var(--orange),var(--pink),var(--violet))}
 h3{font-size:20px; line-height:1.3; margin:0 0 6px}
@@ -177,13 +211,14 @@ footer{margin-top:48px; border-top:1px solid #35295f; padding:26px 0 40px; font-
 <header>
   <div class="wrap">
     <a class="brand" href="#top"><img src="img/icon-192.png" alt="" width="40" height="40"><span>Juicelings</span></a>
-    <nav>
-      <a href="#chystame" data-i18n="nav_soon">Chystáme</a>
-      <a href="#hra" data-i18n="nav_game">O hře</a>
+    <nav id="menu" aria-label="Menu">
+      <a href="#top" data-i18n="nav_home">Úvod</a>
       <a href="#jak" data-i18n="nav_how">Jak se hraje</a>
+      <a href="#doplnky" data-i18n="nav_acc">Doplňky</a>
       <a href="#novinky" data-i18n="nav_news">Novinky</a>
-      <a href="#proc" data-i18n="nav_why">Výhody</a>
-      <a href="#faq" data-i18n="nav_faq">Otázky</a>
+      <a href="#zebricky" data-i18n="nav_rank">Žebříčky</a>
+      <a href="#faq" data-i18n="nav_faqc">Otázky a kontakt</a>
+      <button type="button" class="askbtn navask" data-bot-open aria-controls="bot" aria-expanded="false" data-i18n="ask_btn">Zeptej se</button>
     </nav>
     <button type="button" class="askbtn" data-bot-open aria-controls="bot" aria-expanded="false" data-i18n="ask_btn">Zeptej se</button>
     <div class="langs" role="group" aria-label="Jazyk / Language / Język">
@@ -191,11 +226,12 @@ footer{margin-top:48px; border-top:1px solid #35295f; padding:26px 0 40px; font-
       <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
       <button type="button" data-lang="pl" aria-pressed="false" lang="pl">PL</button>
     </div>
+    <button type="button" class="menubtn" id="menubtn" aria-controls="menu" aria-expanded="false"><i aria-hidden="true"></i><span>Menu</span></button>
   </div>
 </header>
 
 <main id="top">
-<div class="hero">
+<div class="hero" data-page="top">
   <div class="shot"><img src="img/hero.webp" width="1600" height="547" data-i18n-alt="alt_hero" alt="Logo Juicelings: Fruit Battles a dvě trojice ovocných jelly na trávníku před velkými stromy"></div>
   <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="wrap">
@@ -215,7 +251,15 @@ footer{margin-top:48px; border-top:1px solid #35295f; padding:26px 0 40px; font-
   <div class="juice" aria-hidden="true"></div>
 </div>
 
-<section id="chystame">
+<section id="brzy" data-page="top" hidden>
+  <div class="wrap">
+    <h2 data-i18n="soon_h">Chystáme</h2>
+    <ul class="soon-mini" id="soon-mini"></ul>
+    <p class="soon-more"><a href="#novinky" data-i18n="nav_news">Novinky</a></p>
+  </div>
+</section>
+
+<section id="chystame" data-page="novinky" hidden>
   <div class="wrap">
     <h2 data-i18n="soon_h">Chystáme</h2>
     <p data-i18n="soon_p">V příští aktualizaci se můžeš těšit na nové postavy.</p>
@@ -226,7 +270,7 @@ footer{margin-top:48px; border-top:1px solid #35295f; padding:26px 0 40px; font-
   </div>
 </section>
 
-<section id="hra">
+<section id="hra" data-page="top">
   <div class="wrap">
     <h2 data-i18n="game_h">Co je Juicelings</h2>
     <div class="intro">
@@ -244,18 +288,7 @@ footer{margin-top:48px; border-top:1px solid #35295f; padding:26px 0 40px; font-
   </div>
 </section>
 
-<section id="arena">
-  <div class="wrap">
-    <h2 data-i18n="ar_h">Aréna a hala</h2>
-    <p data-i18n="ar_p">Souboje se odehrávají na trávníku před tribunou plnou fanoušků. Mezi boji se vracíš do haly mezi stromy, kde jsou dveře do jednotlivých částí hry.</p>
-    <div class="grid two gallery">
-      <figure><img src="img/arena-boj.webp" data-shot="arena-boj" width="1400" height="648" loading="lazy" data-i18n-alt="alt_ar1" alt="Aréna: šest jelly na kruhových plošinách na trávníku, nahoře tribuna s diváky a velké kolo s číslem kola"><figcaption data-i18n="cap_ar1">Aréna: souboj na trávníku před tribunou.</figcaption></figure>
-      <figure><img src="img/hala.webp" data-shot="hala" width="1400" height="788" loading="lazy" data-i18n-alt="alt_ar2" alt="Hala: tři velké stromy s dveřmi v kmenech, dole Úkoly a počet jelly"><figcaption data-i18n="cap_ar2">Hala: dveře do částí hry v kmenech stromů.</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section id="jak">
+<section id="jak" data-page="jak">
   <div class="wrap">
     <h2 data-i18n="how_h">Jak se hraje</h2>
     <div class="grid two">
@@ -313,7 +346,18 @@ footer{margin-top:48px; border-top:1px solid #35295f; padding:26px 0 40px; font-
   </div>
 </section>
 
-<section id="doplnky">
+<section id="arena" data-page="jak">
+  <div class="wrap">
+    <h2 data-i18n="ar_h">Aréna a hala</h2>
+    <p data-i18n="ar_p">Souboje se odehrávají na trávníku před tribunou plnou fanoušků. Mezi boji se vracíš do haly mezi stromy, kde jsou dveře do jednotlivých částí hry.</p>
+    <div class="grid two gallery">
+      <figure><img src="img/arena-boj.webp" data-shot="arena-boj" width="1400" height="648" loading="lazy" data-i18n-alt="alt_ar1" alt="Aréna: šest jelly na kruhových plošinách na trávníku, nahoře tribuna s diváky a velké kolo s číslem kola"><figcaption data-i18n="cap_ar1">Aréna: souboj na trávníku před tribunou.</figcaption></figure>
+      <figure><img src="img/hala.webp" data-shot="hala" width="1400" height="788" loading="lazy" data-i18n-alt="alt_ar2" alt="Hala: tři velké stromy s dveřmi v kmenech, dole Úkoly a počet jelly"><figcaption data-i18n="cap_ar2">Hala: dveře do částí hry v kmenech stromů.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="doplnky" data-page="doplnky">
   <div class="wrap">
     <h2 data-i18n="acc_h">Doplňky a Šatník</h2>
     <p data-i18n="acc_p1">V Šatníku na kartě jelly ji můžeš obléct: do čepice nebo koruny, dát jí batoh či rolničku. Tvoje jelly stojí uprostřed a každý doplněk má své okénko. Doplněk přetáhni do okénka nebo klepni na jeho ikonu, přetažením zpět ho sundáš.</p>
@@ -333,19 +377,30 @@ footer{margin-top:48px; border-top:1px solid #35295f; padding:26px 0 40px; font-
   </div>
 </section>
 
-<section id="novinky">
+<section id="novinky" data-page="novinky">
   <div class="wrap">
     <h2 data-i18n="news_h">Novinky</h2>
     <div class="card c-yellow news">
       <h3 data-i18n="nw_h">Co je nového (verze 1.0.5 až 1.0.11)</h3>
       <ul>
         <li data-i18n="nwa">1.0.11: skleničky džusu v aréně jsou bez šedé desky, aplikace má novou ikonu, nápověda je doplněná a opravená a přibyla nápověda k duelům. Jednohvězdičkoví bossové kladou vyrovnanější odpor a začátek dvou hvězd je mírnější.</li>
+      </ul>
+      <details class="older">
+        <summary data-i18n="nw_older">Starší verze</summary>
+        <ul>
         <li data-i18n="nw0">1.0.9 a 1.0.10: všechny karty mají stejný hnědý želé rámeček a posouvání se zastaví na celých kartách. Tvrdá skořápka je ikona v rohu karty bosse. Jelly pod lektvarem dostane bílý rámeček. Boss, na kterého týmu chybí jeden nebo dva levely, hlásí „Těžký boj“. Štíty v souboji stojí pevně na plošině.</li>
         <li data-i18n="nw1">1.0.8: těžší bossové stojí na hvězdě, která odpovídá jejich úrovni, a dají její jellymass. Řetízek dává první týden hraní 9 středních lektvarů denně, potom 5.</li>
         <li data-i18n="nw2">1.0.6: v den Gargantuy můžeš vyhrát až 3 souboje; po výhře se zavře jen poražená Gargantua, ostatní zůstanou otevřené, dokud máš pokusy.</li>
         <li data-i18n="nw3">1.0.5: nový vzhled haly, arény, menu a obrazovek v souboji. Podržením záložky Měsíční nebo Jellearch vyzvedneš všechno najednou.</li>
-      </ul>
+        </ul>
+      </details>
     </div>
+  </div>
+</section>
+
+<section id="zebricky" data-page="zebricky">
+  <div class="wrap">
+    <h2 data-i18n="nav_rank">Žebříčky</h2>
     <div class="card c-yellow news">
       <h3 data-i18n="news_v">Žebříčky (od verze 1.0.3)</h3>
       <ul>
@@ -372,7 +427,7 @@ footer{margin-top:48px; border-top:1px solid #35295f; padding:26px 0 40px; font-
   </div>
 </section>
 
-<section id="proc">
+<section id="proc" data-page="top">
   <div class="wrap">
     <h2 data-i18n="why_h">Proč zkusit právě Juicelings</h2>
     <ul class="grid three benefits">
@@ -386,23 +441,14 @@ footer{margin-top:48px; border-top:1px solid #35295f; padding:26px 0 40px; font-
 
     <div class="card c-yellow" style="margin-top:16px">
       <h3 data-i18n="shop_h">Co se dá koupit</h3>
-      <p data-i18n="shop_p1">Nákupy jsou dobrovolné a platí se přes Google Play. Obchod nabízí velké lektvary a jejich 30denní zásoby, XP boosty, násobiče jellymass, další místa ve stáji a balíčky z nich. Během akcí i vzácné doplňky. Doplňky mění vzhled a dávají skleničku džusu navíc (viz Doplňky výše).</p>
+      <p data-i18n="shop_p1">Nákupy jsou dobrovolné a platí se přes Google Play. Obchod nabízí velké lektvary a jejich 30denní zásoby, XP boosty, násobiče jellymass, další místa ve stáji a balíčky z nich. Během akcí i vzácné doplňky. Doplňky mění vzhled a dávají skleničku džusu navíc (viz stránka Doplňky).</p>
       <p data-i18n="shop_p2">Na záložce Jellearch se prodává Premium: na daný měsíc přidá k Jellearchu bonusové odměny (velké lektvary, místa ve stáji a doplněk měsíce).</p>
       <p data-i18n="shop_p3">Nákupy umí tvůj postup urychlit. Léčivé lektvary získáš také hraním, XP boosty a násobiče jellymass jsou jen v obchodě.</p>
     </div>
   </div>
 </section>
 
-<section class="cta" id="stahnout">
-  <div class="wrap">
-    <h2 data-i18n="cta_h">Stáhni si Juicelings</h2>
-    <p data-i18n="cta_p">Pro telefony s Androidem. Stažení je zdarma, nákupy ve hře jsou volitelné.</p>
-    <a class="betabtn" href="https://play.google.com/store/apps/details?id=com.juicelings.game" target="_blank" rel="noopener" data-i18n="beta_btn">Vyzkoušej v otevřeném testu na Google Play</a>
-    <p class="betanote" data-i18n="beta_note">Hra je v otevřeném testu (beta) na Google Play. Může se ještě měnit.</p>
-  </div>
-</section>
-
-<section id="faq">
+<section id="faq" data-page="faq">
   <div class="wrap">
     <h2 data-i18n="faq_h">Časté otázky</h2>
     <details><summary data-i18n="q1">Kolik hra stojí?</summary><p data-i18n="a1">Stažení je zdarma. Ve hře jsou volitelné nákupy přes Google Play.</p></details>
@@ -422,7 +468,7 @@ footer{margin-top:48px; border-top:1px solid #35295f; padding:26px 0 40px; font-
   </div>
 </section>
 
-<section id="soukromi">
+<section id="soukromi" data-page="faq">
   <div class="wrap">
     <h2 data-i18n="priv_h">Soukromí a kontakt</h2>
     <div class="grid two">
@@ -437,6 +483,14 @@ footer{margin-top:48px; border-top:1px solid #35295f; padding:26px 0 40px; font-
         <p><a href="mailto:jan.krizek@kupiqa.cz">jan.krizek@kupiqa.cz</a></p>
       </div>
     </div>
+  </div>
+</section>
+<section class="cta" id="stahnout">
+  <div class="wrap">
+    <h2 data-i18n="cta_h">Stáhni si Juicelings</h2>
+    <p data-i18n="cta_p">Pro telefony s Androidem. Stažení je zdarma, nákupy ve hře jsou volitelné.</p>
+    <a class="betabtn" href="https://play.google.com/store/apps/details?id=com.juicelings.game" target="_blank" rel="noopener" data-i18n="beta_btn">Vyzkoušej v otevřeném testu na Google Play</a>
+    <p class="betanote" data-i18n="beta_note">Hra je v otevřeném testu (beta) na Google Play. Může se ještě měnit.</p>
   </div>
 </section>
 </main>
@@ -477,13 +531,13 @@ var T = {
 cs:{ title:"Juicelings: Fruit Battles – ovocné souboje pro Android", desc:"Sbírej ovocné jelly a veď je do tahových soubojů tři na tři. Bez reklam. Pro Android, 16+.", badge:"Nyní na Google Play",
 bot_found:"Nalezeno odpovědí: {n}", bot_none:"Nic nenalezeno.", bot_fb_h:"Odpověď nenalezena",
 bot_fb_p:"Zkus jiné slovo nebo vyber téma. Ve hře najdeš nápovědu pod písmenem „i“ (Info). Můžeš také napsat na", bot_more:"Další v tématu", bot_loading:"Načítám…" },
-en:{ title:"Juicelings: Fruit Battles – a fruit battle game for Android", desc:"Collect fruity jellies and lead them into turn-based 3v3 battles. No ads. For Android, 16+.", badge:"Get it on Google Play",
+en:{ nav_home:"Home", nav_acc:"Accessories", nav_rank:"Leaderboards", nav_faqc:"FAQ & contact", nw_older:"Older versions", title:"Juicelings: Fruit Battles – a fruit battle game for Android", desc:"Collect fruity jellies and lead them into turn-based 3v3 battles. No ads. For Android, 16+.", badge:"Get it on Google Play",
 ask_btn:"Ask", ask_p:"Did not find your answer? Try searching the texts of the game and the site.",
 bot_h:"Ask", bot_note:"Searches ready-made texts of the game and this site right in your browser, and nothing is sent anywhere. It is a simple search, not artificial intelligence.",
 bot_search_l:"Search the texts", bot_ph:"e.g. wardrobe, steps, aura", bot_go:"Search", bot_back:"← Back to topics", bot_close:"Close",
 bot_found:"Answers found: {n}", bot_none:"Nothing found.", bot_fb_h:"No answer found",
 bot_fb_p:"Try another word or pick a topic. In the game, help is under the letter “i” (Info). You can also write to", bot_more:"More in this topic", bot_loading:"Loading…",
-skip:"Skip to content", nav_soon:"Coming soon", soon_h:"Coming soon", soon_p:"New characters are coming in the next update.", nav_game:"The game", nav_how:"How to play", nav_why:"Why play", nav_media:"In action", nav_faq:"FAQ",
+skip:"Skip to content", soon_h:"Coming soon", soon_p:"New characters are coming in the next update.", nav_game:"The game", nav_how:"How to play", nav_why:"Why play", nav_media:"In action", nav_faq:"FAQ",
 alt_hero:"The Juicelings: Fruit Battles logo and two teams of three fruit jellies on a lawn in front of big trees",
 hero_lead:"Fruit Battles: collect fruity jellies and lead them into turn-based three-on-three fights.",
 pill_landscape:"Played in landscape", pill_noads:"No ads", pill_iap:"Optional purchases",
@@ -548,7 +602,7 @@ b4_h:"Fights work offline", b4_p:"Arena and boss fights run on your phone. Duels
 b5_h:"Scout the boss first", b5_p:"A boss's traits and helpers are shown in advance, and the category match-ups are in the game.",
 b6_h:"Made in Czechia", b6_p:"Published by Jan Křížek; play it in Czech, English or Polish.",
 shop_h:"What you can buy",
-shop_p1:"Purchases are optional and paid through Google Play. The shop offers large potions and 30-day supplies of them, XP boosts, jellymass multipliers, extra stable places and bundles of these. During events also rare accessories. Accessories change the look and bring an extra glass of juice (see Accessories above).",
+shop_p1:"Purchases are optional and paid through Google Play. The shop offers large potions and 30-day supplies of them, XP boosts, jellymass multipliers, extra stable places and bundles of these. During events also rare accessories. Accessories change the look and bring an extra glass of juice (see the Accessories page).",
 shop_p2:"The Jellearch tab sells Premium, which adds bonus rewards to the Jellearch for that month (large potions, stable places and the accessory of the month).",
 shop_p3:"Purchases can speed up your progress. Healing potions can also be earned by playing; XP boosts and jellymass multipliers are only in the shop.",
 media_h:"The game in action", media_p:"Real footage from the game, shown with the Czech interface. Some shots show the Christmas decorations of the arena.",
@@ -571,7 +625,7 @@ priv_h:"Privacy and contact", priv_h3:"Privacy", priv_link:"Privacy policy", del
 contact_h:"Contact", contact_p:"Questions about the game or privacy:",
 foot_nocookie:"This page uses no cookies and no analytics.",
 foot_tm:"Google Play and the Google Play logo are trademarks of Google LLC." },
-pl:{ nav_soon:"Wkrótce", soon_h:"Wkrótce", soon_p:"W następnej aktualizacji pojawią się nowe postacie.", title:"Juicelings: Fruit Battles – owocowe walki na Androida", desc:"Zbieraj owocowe jelly i prowadź je do turowych walk trzech na trzech. Bez reklam. Na Androida, 16+.", badge:"Pobierz z Google Play",
+pl:{ nav_home:"Start", nav_acc:"Dodatki", nav_rank:"Rankingi", nav_faqc:"Pytania i kontakt", nw_older:"Starsze wersje", soon_h:"Wkrótce", soon_p:"W następnej aktualizacji pojawią się nowe postacie.", title:"Juicelings: Fruit Battles – owocowe walki na Androida", desc:"Zbieraj owocowe jelly i prowadź je do turowych walk trzech na trzech. Bez reklam. Na Androida, 16+.", badge:"Pobierz z Google Play",
 ask_btn:"Zapytaj", ask_p:"Nie znalazłeś odpowiedzi? Spróbuj wyszukać w tekstach gry i strony.",
 bot_h:"Zapytaj", bot_note:"Przeszukuje gotowe teksty gry i strony w twojej przeglądarce i nic nie jest nigdzie wysyłane. To proste wyszukiwanie, a nie sztuczna inteligencja.",
 bot_search_l:"Szukaj w tekstach", bot_ph:"np. garderoba, kroki, aura", bot_go:"Szukaj", bot_back:"← Wróć do tematów", bot_close:"Zamknij",
@@ -642,7 +696,7 @@ b4_h:"Walki bez internetu", b4_p:"Walki na arenie i z bossami działają w telef
 b5_h:"Najpierw poznaj bossa", b5_p:"Cechy bossa i jego pomocników widzisz z góry, a zależności między kategoriami znajdziesz w grze.",
 b6_h:"Czeska gra", b6_p:"Wydaje ją Jan Křížek; zagrasz po czesku, angielsku lub polsku.",
 shop_h:"Co można kupić",
-shop_p1:"Zakupy są dobrowolne i płatne przez Google Play. Sklep oferuje duże eliksiry i ich 30-dniowe zapasy, boosty XP, mnożniki jellymass, dodatkowe miejsca w stajni i pakiety z nich. Podczas wydarzeń także rzadkie dodatki. Dodatki zmieniają wygląd i dają dodatkową szklankę soku (zob. Dodatki wyżej).",
+shop_p1:"Zakupy są dobrowolne i płatne przez Google Play. Sklep oferuje duże eliksiry i ich 30-dniowe zapasy, boosty XP, mnożniki jellymass, dodatkowe miejsca w stajni i pakiety z nich. Podczas wydarzeń także rzadkie dodatki. Dodatki zmieniają wygląd i dają dodatkową szklankę soku (zob. stronę Dodatki).",
 shop_p2:"Na karcie Jellearch sprzedawane jest Premium, które na dany miesiąc dodaje do Jellearch nagrody bonusowe (duże eliksiry, miejsca w stajni i dodatek miesiąca).",
 shop_p3:"Zakupy mogą przyspieszyć twoje postępy. Eliksiry lecznicze zdobędziesz też, grając; boosty XP i mnożniki jellymass są tylko w sklepie.",
 media_h:"Z gry", media_p:"Prawdziwe ujęcia z gry z czeskim interfejsem. Na niektórych widać świąteczną dekorację areny.",
@@ -697,15 +751,18 @@ var SOON_SPECIAL = { cs:"Speciál: ", en:"Special: ", pl:"Specjał: " };
 function soonRender(lang){
   var ul = document.getElementById("soon-list");
   ul.textContent = "";
+  var mini = document.getElementById("soon-mini"); mini.textContent = "";
   SOON.forEach(function(x){
     function el(tag, text, cls){ var e = document.createElement(tag); if(text) e.textContent = text; if(cls) e.className = cls; li.appendChild(e); return e; }
     var li = document.createElement("li"); li.className = "card";
     var img = el("img"); img.src = "img/soon-" + x.id + ".webp"; img.width = 480; img.height = 632; img.alt = x[lang][0];
     el("h3", x[lang][0]); el("p", x[lang][1]); el("p", SOON_SPECIAL[lang] + x.special, "soon-special");
     ul.appendChild(li);
+    var m = document.createElement("li"), mi = document.createElement("img");
+    mi.src = img.getAttribute("src"); mi.width = 480; mi.height = 632; mi.alt = "";
+    m.appendChild(mi); m.appendChild(document.createTextNode(x[lang][0])); mini.appendChild(m);
   });
-  document.getElementById("chystame").hidden = !SOON.length;
-  all('a[href="#chystame"]').forEach(function(a){ a.hidden = !SOON.length; });
+  document.getElementById("chystame").hidden = document.getElementById("brzy").hidden = !SOON.length;
 }
 soonRender("cs");
 
@@ -911,7 +968,8 @@ function openBot(opener){
 function closeBot(){
   panel.hidden = true;
   all("[data-bot-open]").forEach(function(b){ b.setAttribute("aria-expanded", "false"); });
-  if(bot.opener && bot.opener.focus) bot.opener.focus();
+  var o = bot.opener; if(o && !o.getClientRects().length) o = all("[data-bot-open], #menubtn").filter(function(e){ return e.getClientRects().length; })[0];
+  if(o && o.focus) o.focus();
 }
 // Called after every language change: rebuild the view in the new language (the index is built per language, lazily).
 function botLang(){ if(!panel.hidden) render(false); }
@@ -930,12 +988,98 @@ all(".langs button").forEach(function(b){
   b.addEventListener("click", function(){
     var lang = b.getAttribute("data-lang");
     apply(lang);
-    try { history.replaceState(null, "", (lang==="cs" ? location.pathname : "?lang="+lang) + location.hash); } catch(e) {}
+    try { history.replaceState(history.state, "", (lang==="cs" ? location.pathname : "?lang="+lang) + location.hash); } catch(e) {}
   });
 });
 
 var m = /[?&]lang=(cs|en|pl)(&|$)/.exec(location.search);
 if(m && m[1]!=="cs") apply(m[1]);
+
+// ---- Pages: one file, switched by the address after "#". A section belongs to a page by data-page;
+// any id inside it (old links like #arena or #rankings-howto) opens that page and scrolls to the place.
+// A new page = new <section data-page="x" id="x"> + a link href="#x" in <nav>.
+var blocks = all("main > [data-page]"), current = "top";
+function target(){
+  var id = location.hash.slice(1), el = null;
+  try { el = id ? document.getElementById(decodeURIComponent(id)) : null; } catch(e) {}
+  return el && el.closest("main") ? el : null;
+}
+function route(focus){
+  var id = location.hash.slice(1), el = target();
+  if(id && !el) return;                       // not one of our anchors
+  var box = el && el.closest("[data-page]");
+  var page = box ? box.getAttribute("data-page") : "top";
+  current = page;
+  blocks.forEach(function(b){
+    b.classList.toggle("on", b.getAttribute("data-page") === page);
+  });
+  all("nav a, a.brand").forEach(function(a){
+    if(a.getAttribute("href") === "#" + page) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+  setHeader();
+  // The first section of a page means "the top of the page"; anything else is scrolled to.
+  var first = blocks.filter(function(b){ return b.classList.contains("on") && !b.hidden; })[0];
+  if(!el || el === first || el.id === "top" || el.id === page) window.scrollTo({ top:0, behavior:"instant" });
+  else el.scrollIntoView({ block:"start", behavior:"instant" });
+  if(focus) focusHeading(el && el !== first && el.id !== page && el.closest("section") || first);
+}
+function focusHeading(box){
+  var h = box && box.querySelector("h1, h2");
+  if(h){ h.tabIndex = -1; h.focus({ preventScroll:true }); }
+}
+function setHeader(){ document.documentElement.style.setProperty("--hh", document.querySelector("header").offsetHeight + "px"); }
+if("scrollRestoration" in history) history.scrollRestoration = "manual";
+document.documentElement.classList.add("paged");
+window.addEventListener("hashchange", function(){ route(true); });
+window.addEventListener("resize", setHeader);
+// ---- Menu (one list for all screens), opened from the Menu button on every screen width.
+var menu = document.getElementById("menu"), menubtn = document.getElementById("menubtn");
+function menuOpen(){ return menu.classList.contains("open"); }
+function showMenuPanel(on){
+  menu.classList.toggle("open", on);
+  menubtn.setAttribute("aria-expanded", on ? "true" : "false");
+}
+// Opening adds a history entry, so the Back button closes the menu instead of leaving the page.
+function openMenu(){
+  setHeader(); showMenuPanel(true);
+  history.pushState({ menu:1 }, "", location.href);
+  (menu.querySelector('a[aria-current="page"]') || menu.querySelector("a")).focus();
+}
+function closeMenu(focusButton){
+  if(!menuOpen()) return;
+  showMenuPanel(false);
+  if(history.state && history.state.menu) history.back();
+  if(focusButton) menubtn.focus();
+}
+window.addEventListener("popstate", function(){
+  showMenuPanel(false);
+  // The entry we return to may carry an older ?lang= than the language on screen.
+  var want = (curLang === "cs" ? location.pathname : "?lang=" + curLang) + location.hash;
+  try { history.replaceState(null, "", want); } catch(e) {}
+});
+menubtn.addEventListener("click", function(){ if(menuOpen()) closeMenu(true); else openMenu(); });
+document.addEventListener("keydown", function(ev){ if(ev.key === "Escape" && menuOpen()){ ev.preventDefault(); closeMenu(true); } });
+document.addEventListener("click", function(ev){
+  if(!ev.target.closest) return;
+  var a = ev.target.closest('a[href^="#"]');
+  if(menuOpen() && !menubtn.contains(ev.target)){
+    if(a && menu.contains(a)){
+      ev.preventDefault(); showMenuPanel(false);
+      // The new page takes the place of the menu's history entry.
+      if(a.getAttribute("href") === location.hash) history.back();
+      else history.replaceState(null, "", a.getAttribute("href"));
+      route(true); return;
+    }
+    if(ev.target.closest(".navask") || !menu.contains(ev.target)) closeMenu(false);
+  }
+  if(!a) return;
+  if(a.classList.contains("skip")){ ev.preventDefault(); focusHeading(blocks.filter(function(b){ return b.classList.contains("on") && !b.hidden; })[0]); return; }
+  // Clicking the link of the page you are already on does not fire hashchange.
+  if(a.getAttribute("href") === location.hash){ ev.preventDefault(); route(true); }
+});
+route(false);
+window.addEventListener("load", function(){ if(target()) route(false); });
 })();
 </script>
 </body>
